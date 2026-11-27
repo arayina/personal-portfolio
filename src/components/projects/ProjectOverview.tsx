@@ -14,21 +14,21 @@ export default function ProjectOverview({
     const { t } = useTranslation();
     return (
         <div className="grid gap-6 lg:grid-cols-2">
-            <Card className="rounded-3xl border-white/10 bg-zinc-950/60">
+            <Card className="rounded-3xl border-border bg-card">
                 <CardContent className="p-6">
-                    <h2 className="text-xl font-semibold text-white">
+                    <h2 className="text-xl font-semibold text-foreground">
                         {t("projectDetails.overview.title")}
                     </h2>
 
-                    <p className="mt-4 leading-7 text-zinc-500">
+                    <p className="mt-4 leading-7 text-muted-foreground">
                         {project.description}
                     </p>
                 </CardContent>
             </Card>
 
-            <Card className="rounded-3xl border-white/10 bg-zinc-950/60">
+            <Card className="rounded-3xl border-border bg-card">
                 <CardContent className="p-6">
-                    <h2 className="text-xl font-semibold text-white">
+                    <h2 className="text-xl font-semibold text-foreground">
                         {t("projectDetails.overview.status")}
                     </h2>
 

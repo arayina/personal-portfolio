@@ -1,27 +1,41 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function ThemeToggle() {
-    const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const { t } = useTranslation();
+  const [mounted, setMounted] = useState(false);
 
-    const isDark = theme === "dark";
+  useEffect(() => setMounted(true), []);
 
-    const toggleTheme = () => {
-        setTheme(isDark ? "light" : "dark");
-    };
+  const isDark = resolvedTheme === "dark";
 
     return (
         <button
             type="button"
-            onClick={toggleTheme}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:text-foreground"
-            aria-label="Toggle theme"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:outline-none"
+            aria-label={t("theme.toggle")}
+            title={t("theme.toggle")}
         >
-            {isDark ? (
-                <Sun className="h-4 w-4" />
-            ) : (
-                <Moon className="h-4 w-4" />
-            )}
+            <span className="relative flex h-4 w-4 items-center justify-center">
+                <Sun
+                    className={[
+                        "absolute h-4 w-4 transition-all duration-300",
+                        mounted && isDark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0",
+                    ].join(" ")}
+                    aria-hidden="true"
+                />
+                <Moon
+                    className={[
+                        "absolute h-4 w-4 transition-all duration-300",
+                        mounted && !isDark ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-0 opacity-0",
+                    ].join(" ")}
+                    aria-hidden="true"
+                />
+            </span>
         </button>
     );
 }

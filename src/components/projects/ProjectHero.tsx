@@ -11,57 +11,54 @@ interface ProjectHeroProps {
     project: Project;
 }
 
-export default function ProjectHero({
-    project,
-}: ProjectHeroProps) {
+export default function ProjectHero({ project }: ProjectHeroProps) {
     const { t } = useTranslation();
+
     return (
         <>
             <Link
                 to="/projects"
-                className="inline-flex items-center text-sm text-zinc-500 transition hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-                <ArrowLeft className="mr-2 h-4 w-4" />
+                <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 {t("projectDetails.backToProjects")}
             </Link>
 
             <motion.div
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-10"
+                className="mt-9"
             >
                 <Badge
                     variant="outline"
-                    className="border-blue-400/20 bg-blue-400/5 text-blue-300"
+                    className="border border-brand/25 bg-brand/10 text-xs font-medium text-brand"
                 >
                     {project.category}
                 </Badge>
 
-                <h1 className="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+                <h1 className="mt-5 max-w-4xl text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
                     {project.title}
                 </h1>
 
-                <p className="mt-4 text-xl text-blue-400">
-                    {project.tagline}
-                </p>
+                <p className="mt-3 text-lg text-brand sm:text-xl">{project.tagline}</p>
 
-                <p className="mt-6 max-w-3xl text-base leading-8 text-zinc-400">
+                <p className="mt-5 max-w-3xl text-sm leading-8 text-muted-foreground sm:text-base">
                     {project.description}
                 </p>
 
-                <div className="mt-7 flex flex-wrap gap-2">
+                <div className="mt-6 flex flex-wrap gap-2">
                     {project.technologies.map((technology) => (
                         <Badge
                             key={technology}
                             variant="outline"
-                            className="border-white/10 bg-white/3 text-zinc-400"
+                            className="border-border bg-muted/60 text-xs font-normal text-muted-foreground"
                         >
                             {technology}
                         </Badge>
                     ))}
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-7 flex flex-wrap gap-3">
                     <ProjectLinks project={project} />
                 </div>
             </motion.div>
