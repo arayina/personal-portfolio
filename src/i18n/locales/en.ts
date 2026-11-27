@@ -1,4 +1,9 @@
 const en = {
+  meta: {
+    title: "Mahdi Mousavi | Senior Frontend / Full-Stack Developer",
+    description:
+      "Mahdi Mousavi — Senior Frontend / Full-Stack Developer building products from idea to production.",
+  },
   nav: {
     about: "About",
     experience: "Experience",
@@ -289,6 +294,13 @@ const en = {
     preferEmail: "Prefer email?",
   },
   experience: {
+    periods: {
+      neco: "2020 – Present",
+      risloo: "2023 – 2024",
+      orchid: "2019 – 2020",
+      majazeh: "2018 – 2019",
+      ermile: "2016 – 2018",
+    },
     eyebrow: "Career",
     title: "Professional Experience",
     description:
