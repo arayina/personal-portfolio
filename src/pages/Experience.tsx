@@ -63,7 +63,7 @@ export default function Experience() {
 
                                         <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs text-muted-foreground">
                                             <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-                                            <span dir="ltr">{experience.period}</span>
+                                            <span dir="auto">{t(`experience.periods.${experience.id}`, { defaultValue: experience.period })}</span>
                                         </div>
                                     </div>
 

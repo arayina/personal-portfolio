@@ -67,7 +67,7 @@ export default function Resume() {
               </p>
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
                 <span>{t("resume.location")}</span>
-                <a className="transition-colors hover:text-brand" href="mailto:MahdiMousavi40@gmail.com" dir="ltr">
+                <a className="transition-colors hover:text-brand" href="mailto:MahdiMousavi40@gmail.com" dir="auto">
                   MahdiMousavi40@gmail.com
                 </a>
                 <a
@@ -75,7 +75,7 @@ export default function Resume() {
                   href="https://github.com/mistrs2p"
                   target="_blank"
                   rel="noreferrer"
-                  dir="ltr"
+                  dir="auto"
                 >
                   github.com/mistrs2p
                 </a>
@@ -122,8 +122,8 @@ export default function Resume() {
                       </h3>
                       <p className="text-sm text-brand">{experience.company}</p>
                     </div>
-                    <span className="text-sm text-muted-foreground" dir="ltr">
-                      {experience.period}
+                    <span className="text-sm text-muted-foreground" dir="auto">
+                      {t(`experience.periods.${experience.id}`, { defaultValue: experience.period })}
                     </span>
                   </div>
                   <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">

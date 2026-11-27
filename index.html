@@ -27,7 +27,19 @@
       // of the wrong direction or a white screen for dark-mode visitors.
       (function () {
         try {
-          var isFa = localStorage.getItem("arayina-language") === "fa";
+          var supported = ["en", "fa"];
+          var pick = function (value) {
+            if (!value) return null;
+            var base = String(value).toLowerCase().split("-")[0];
+            return supported.indexOf(base) === -1 ? null : base;
+          };
+          var stored = pick(localStorage.getItem("arayina-language"));
+          var browser = navigator.languages || [navigator.language || ""];
+          var detected = null;
+          for (var i = 0; i < browser.length && !detected; i++) {
+            detected = pick(browser[i]);
+          }
+          var isFa = (stored || detected || "en") === "fa";
           var root = document.documentElement;
           root.setAttribute("lang", isFa ? "fa" : "en");
           root.setAttribute("dir", isFa ? "rtl" : "ltr");
