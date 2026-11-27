@@ -5,6 +5,14 @@ const en = {
     projects: "Projects",
     resume: "Resume",
     contact: "Contact",
+    role: "Software Engineer",
+    label: "Primary navigation",
+    skipToContent: "Skip to content",
+    openMenu: "Open navigation",
+    closeMenu: "Close navigation",
+  },
+  theme: {
+    toggle: "Toggle theme",
   },
   language: {
     switchToPersian: "فارسی",
@@ -16,6 +24,43 @@ const en = {
     email: "Email",
     github: "GitHub",
     linkedin: "LinkedIn",
+    rights: "© {{year}} Mahdi Mousavi. All rights reserved.",
+    location: "Qom, Iran — open to remote work",
+  },
+  resume: {
+    eyebrow: "Resume",
+    title: "Senior Frontend / Full-Stack Developer",
+    summary:
+      "12 years of experience building web applications across frontend, backend, databases, architecture, and deployment, with a strong focus on React, TypeScript, enterprise UI engineering, and AI integrations.",
+    location: "Qom, Iran",
+    viewPdf: "View PDF",
+    download: "Download",
+    viewCaseStudy: "View case study",
+    english: "English — Professional",
+    sections: {
+      experience: "Professional Experience",
+      skills: "Technical Skills",
+      projects: "Selected Projects",
+      education: "Education",
+      languages: "Languages",
+    },
+    skillGroups: {
+      frontend: "Frontend",
+      backend: "Backend",
+      data: "Data & Architecture",
+      devops: "DevOps & Tools",
+      ai: "AI / LLM",
+    },
+    education: {
+      msc: {
+        title: "Engineering Management",
+        institution: "Islamic Azad University, Central Tehran",
+      },
+      bsc: {
+        title: "Industrial Engineering",
+        institution: "Qom University of Technology",
+      },
+    },
   },
   home: {
     status: "Building & learning continuously",
@@ -24,6 +69,7 @@ const en = {
     heroTitleAccent: "from idea to production.",
     heroDescription:
       "I work across frontend, backend, databases, infrastructure, deployment, and AI-powered applications — turning complex requirements into practical software.",
+    heroImageAlt: "Preview of the Arayina engineering workspace",
     exploreProjects: "Explore Projects",
     viewResume: "View Resume",
     github: "GitHub",
@@ -123,6 +169,12 @@ const en = {
       "A selection of projects covering frontend engineering, backend development, architecture, infrastructure, and AI.",
     explore: "Explore",
     githubAria: "Open {{title}} GitHub repository",
+    thumbnailAlt: "{{title}} preview",
+    count: "{{count}} projects",
+    badges: {
+      demo: "Demo",
+      comingSoon: "Coming soon",
+    },
   },
   projectDetails: {
     backToProjects: "Back to Projects",
@@ -208,6 +260,7 @@ const en = {
       empty: "Project screenshots and demos will be added soon.",
       title: "Screenshots",
       description: "Click an image to view it full size.",
+      open: "Open {{title}} in the gallery",
       image: "image",
       images: "images",
       viewFullSize: "View full size",

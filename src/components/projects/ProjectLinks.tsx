@@ -1,30 +1,27 @@
-import {
-    ExternalLink,
-} from "lucide-react";
-
+import { ExternalLink } from "lucide-react";
 import { SiGithub as Github } from "@icons-pack/react-simple-icons";
+import { useTranslation } from "react-i18next";
 
 import { buttonVariants } from "@/components/ui/button";
-import { useTranslation } from "react-i18next";
 import type { Project } from "@/data/projects";
 
 interface ProjectLinksProps {
     project: Project;
 }
 
-export default function ProjectLinks({
-    project,
-}: ProjectLinksProps) {
+export default function ProjectLinks({ project }: ProjectLinksProps) {
     const { t } = useTranslation();
-    const hasRepositories = Boolean(
-        project.repositories?.length,
-    );
-
+    const hasRepositories = Boolean(project.repositories?.length);
     const hasLiveDemo = Boolean(project.liveDemo);
 
     if (!hasRepositories && !hasLiveDemo) {
         return null;
     }
+
+    const linkClass = buttonVariants({
+        variant: "outline",
+        className: "h-10 rounded-xl border-border bg-card px-4 text-foreground hover:bg-muted",
+    });
 
     return (
         <>
@@ -34,29 +31,20 @@ export default function ProjectLinks({
                     href={repository.url}
                     target="_blank"
                     rel="noreferrer"
-                    className={buttonVariants({
-                        variant: "outline",
-                        className:
-                            "rounded-xl border-white/10 bg-white/5",
-                    })}
+                    className={linkClass}
                 >
-                    <Github className="mr-2 h-4 w-4" />
-                    {repository.label === "Frontend" ? t("projectDetails.links.frontend") : repository.label === "Backend" ? t("projectDetails.links.backend") : repository.label}
+                    <Github className="me-2 h-4 w-4" aria-hidden="true" />
+                    {repository.label === "Frontend"
+                        ? t("projectDetails.links.frontend")
+                        : repository.label === "Backend"
+                          ? t("projectDetails.links.backend")
+                          : repository.label}
                 </a>
             ))}
 
             {project.liveDemo && (
-                <a
-                    href={project.liveDemo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={buttonVariants({
-                        variant: "outline",
-                        className:
-                            "rounded-xl border-white/10 bg-white/5",
-                    })}
-                >
-                    <ExternalLink className="mr-2 h-4 w-4" />
+                <a href={project.liveDemo} target="_blank" rel="noreferrer" className={linkClass}>
+                    <ExternalLink className="me-2 h-4 w-4" aria-hidden="true" />
                     {t("projectDetails.links.liveDemo")}
                 </a>
             )}

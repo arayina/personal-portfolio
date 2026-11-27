@@ -146,20 +146,20 @@ function ArchitectureSection({
     return (
         <section>
             <div className="mb-6">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-400">
+                <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand">
                     {eyebrow}
                 </p>
 
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
                     {title}
                 </h2>
 
-                <p className="mt-3 max-w-3xl text-sm leading-7 text-zinc-400">
+                <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
                     {description}
                 </p>
             </div>
 
-            <Card className="mx-auto max-w-5xl rounded-3xl border-white/10 bg-zinc-950/60">
+            <Card className="mx-auto max-w-5xl rounded-3xl border-border bg-card">
                 <CardContent className="p-6 sm:p-8">
                     <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center">
                         {nodes.map((node, index) => (
@@ -191,20 +191,20 @@ function ArchitectureNode({
     items: string[];
 }) {
     return (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <div className="rounded-2xl border border-border bg-muted/50 p-5">
             <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/10 bg-blue-400/5 text-blue-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-brand">
                     <Icon className="h-5 w-5" />
                 </div>
 
-                <h3 className="text-sm font-semibold text-white">{title}</h3>
+                <h3 className="text-sm font-semibold text-foreground">{title}</h3>
             </div>
 
             <div className="mt-5 space-y-2">
                 {items.map((item) => (
                     <div
                         key={item}
-                        className="rounded-xl border border-white/5 bg-black/20 px-3 py-2 text-xs text-zinc-500"
+                        className="rounded-xl border border-border/70 bg-background px-3 py-2 text-xs text-muted-foreground"
                     >
                         {item}
                     </div>
@@ -216,7 +216,7 @@ function ArchitectureNode({
 
 function FlowArrow() {
     return (
-        <div className="hidden justify-center text-zinc-700 lg:flex">
+        <div className="hidden justify-center text-muted-foreground/50 lg:flex">
             <span className="text-2xl">→</span>
         </div>
     );
@@ -232,13 +232,13 @@ function ArchitectureFeature({
     description: string;
 }) {
     return (
-        <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-4">
+        <div className="rounded-2xl border border-border/70 bg-muted/50 p-4">
             <div className="flex items-center gap-2">
-                <Icon className="h-4 w-4 text-emerald-400" />
-                <h4 className="text-sm font-medium text-white">{title}</h4>
+                <Icon className="h-4 w-4 text-emerald-600 dark:text-emerald-600 dark:text-emerald-400" />
+                <h4 className="text-sm font-medium text-foreground">{title}</h4>
             </div>
 
-            <p className="mt-2 text-xs leading-5 text-zinc-600">{description}</p>
+            <p className="mt-2 text-xs leading-5 text-muted-foreground/70">{description}</p>
         </div>
     );
 }

@@ -7,38 +7,38 @@ import { projects } from "@/data/projects";
 export default function Projects() {
     const { t } = useTranslation();
 
-    const featuredProjects = projects.filter(
-        (project) => project.featured,
-    );
+    // Show every project, including work that is still in progress.
+    const visibleProjects = projects;
 
     return (
         <div className="relative min-h-screen overflow-hidden">
-            <div className="pointer-events-none absolute inset-0 opacity-20 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:48px_48px]" />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-brand/10 blur-[140px]"
+            />
 
-            <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                >
-                    <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-400">
-                        {t("projects.eyebrow")}
-                    </p>
+            <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-6 sm:py-20 lg:px-8">
+                <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+                    <p className="eyebrow">{t("projects.eyebrow")}</p>
 
-                    <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                        {t("projects.title")}
-                    </h1>
+                    <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+                        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                            {t("projects.title")}
+                        </h1>
 
-                    <p className="mt-5 max-w-2xl text-muted-foreground">
+                        <span className="rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
+                            {t("projects.count", { count: visibleProjects.length })}
+                        </span>
+                    </div>
+
+                    <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
                         {t("projects.description")}
                     </p>
                 </motion.div>
 
                 <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 xl:grid-cols-3">
-                    {featuredProjects.map((project) => (
-                        <ProjectCard
-                            key={project.slug}
-                            project={project}
-                        />
+                    {visibleProjects.map((project) => (
+                        <ProjectCard key={project.slug} project={project} />
                     ))}
                 </div>
             </div>

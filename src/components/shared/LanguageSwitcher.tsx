@@ -12,12 +12,12 @@ export default function LanguageSwitcher() {
     <button
       type="button"
       onClick={() => i18n.changeLanguage(nextLanguage)}
-      className="flex h-9 items-center gap-2 rounded-lg border border-border bg-muted px-3 text-xs font-medium text-muted-foreground transition hover:border-foreground/20 hover:text-foreground"
-      aria-label={t("language.label")}
+      className="flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:outline-none"
+      aria-label={`${t("language.label")}: ${t(nextLanguage === "fa" ? "language.switchToPersian" : "language.switchToEnglish")}`}
       title={t(nextLanguage === "fa" ? "language.switchToPersian" : "language.switchToEnglish")}
     >
-      <Languages className="h-4 w-4" />
-      <span>{nextLanguage === "fa" ? "FA" : "EN"}</span>
+      <Languages className="h-4 w-4" aria-hidden="true" />
+      <span lang={nextLanguage}>{nextLanguage === "fa" ? "FA" : "EN"}</span>
     </button>
   );
 }

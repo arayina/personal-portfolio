@@ -24,9 +24,9 @@ function ProjectArchitectureList({
 }) {
     const { t } = useTranslation();
     return (
-        <Card className="rounded-3xl border-white/10 bg-zinc-950/60">
+        <Card className="rounded-3xl border-border bg-card">
             <CardContent className="p-6">
-                <h2 className="text-xl font-semibold text-white">
+                <h2 className="text-xl font-semibold text-foreground">
                     {t("projectDetails.tabs.architecture")}
                 </h2>
 
@@ -35,14 +35,14 @@ function ProjectArchitectureList({
                         {items.map((item) => (
                             <div
                                 key={item}
-                                className="rounded-2xl border border-white/5 bg-white/2 px-5 py-4 text-sm text-zinc-400"
+                                className="rounded-2xl border border-border/70 bg-muted/50 px-5 py-4 text-sm text-muted-foreground"
                             >
                                 {item}
                             </div>
                         ))}
                     </div>
                 ) : (
-                    <p className="mt-5 text-sm text-zinc-600">
+                    <p className="mt-5 text-sm text-muted-foreground/70">
                         {t("projectDetails.detailsSoon")}
                     </p>
                 )}

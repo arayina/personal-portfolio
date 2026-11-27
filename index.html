@@ -1,22 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Mahdi Mousavi — Senior Frontend / Full-Stack Developer building products from idea to production." />
     <meta name="author" content="Mahdi Mousavi" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08080a" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://intro.aromerald.ir/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mahdi Mousavi — Portfolio" />
     <meta property="og:title" content="Mahdi Mousavi | Senior Frontend / Full-Stack Developer" />
     <meta property="og:description" content="Senior Frontend / Full-Stack Developer building products from idea to production." />
     <meta property="og:url" content="https://intro.aromerald.ir/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://intro.aromerald.ir/projects/hero/arayina-hero.png" />
+    <meta property="og:image:alt" content="Mahdi Mousavi — Senior Frontend / Full-Stack Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Mahdi Mousavi | Senior Frontend / Full-Stack Developer" />
     <meta name="twitter:description" content="Senior Frontend / Full-Stack Developer building products from idea to production." />
+    <meta name="twitter:image" content="https://intro.aromerald.ir/projects/hero/arayina-hero.png" />
     <title>Mahdi Mousavi | Senior Frontend / Full-Stack Developer</title>
+    <script>
+      // Apply the stored language and theme before first paint to avoid a flash
+      // of the wrong direction or a white screen for dark-mode visitors.
+      (function () {
+        try {
+          var isFa = localStorage.getItem("arayina-language") === "fa";
+          var root = document.documentElement;
+          root.setAttribute("lang", isFa ? "fa" : "en");
+          root.setAttribute("dir", isFa ? "rtl" : "ltr");
+          if (localStorage.getItem("theme") !== "light") {
+            root.classList.add("dark");
+          }
+        } catch (error) {
+          /* localStorage can be unavailable; the app defaults are fine. */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
