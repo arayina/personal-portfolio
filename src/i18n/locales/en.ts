@@ -261,7 +261,7 @@ const en = {
         },
       },
     },
-    links: { frontend: "Frontend", backend: "Backend", liveDemo: "Live Demo" },
+    links: { frontend: "Frontend", backend: "Backend", liveDemo: "Live Demo", windowsVersion: "Windows Version" },
     gallery: {
       empty: "Project screenshots and demos will be added soon.",
       title: "Screenshots",

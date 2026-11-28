@@ -868,6 +868,21 @@ export const projects: Project[] = [
 
     github: "https://github.com/arayina/reqsender-frontend",
 
+    repositories: [
+      {
+        label: "Frontend",
+        url: "https://github.com/arayina/reqsender-frontend",
+      },
+      {
+        label: "Backend",
+        url: "https://github.com/arayina/reqsender-backend",
+      },
+      {
+        label: "Windows Version",
+        url: "https://github.com/arayina/url-request-sender",
+      },
+    ],
+
     status: "active",
     featured: false,
   },

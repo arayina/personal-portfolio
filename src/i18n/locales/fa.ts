@@ -261,7 +261,7 @@ const fa = {
         },
       },
     },
-    links: { frontend: "فرانت‌اند", backend: "بک‌اند", liveDemo: "دموی آنلاین" },
+    links: { frontend: "فرانت‌اند", backend: "بک‌اند", liveDemo: "دموی آنلاین", windowsVersion: "نسخه ویندوز" },
     gallery: {
       empty: "اسکرین‌شات‌ها و دموهای پروژه به‌زودی اضافه می‌شوند.",
       title: "اسکرین‌شات‌ها",
