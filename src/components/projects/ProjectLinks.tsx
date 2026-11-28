@@ -38,9 +38,7 @@ export default function ProjectLinks({ project }: ProjectLinksProps) {
                         ? t("projectDetails.links.frontend")
                         : repository.label === "Backend"
                           ? t("projectDetails.links.backend")
-                          : repository.label === "Windows Version"
-                            ? t("projectDetails.links.windowsVersion")
-                            : repository.label}
+                          : repository.label}
                 </a>
             ))}
 
