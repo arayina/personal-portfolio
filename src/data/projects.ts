@@ -801,7 +801,7 @@ export const projects: Project[] = [
     tagline: "Request automation dashboard with proxy rotation and execution analytics",
 
     description:
-      "A full-stack tool for running batched requests against target URLs — over plain HTTP or a real browser — with proxy rotation, configurable execution settings, and live execution analytics.",
+      "A full-stack tool for running batched requests against target URLs — over plain HTTP or a real Playwright-driven browser — with proxy rotation, configurable execution settings, and live execution analytics.",
 
     role:
       "Designed and built the full product: the Next.js dashboard frontend and the backend API behind it.",
@@ -813,12 +813,13 @@ export const projects: Project[] = [
       "Sending repeated requests to a set of URLs reliably — through rotating proxies, with results you can actually analyze — is fiddly to do by hand and needs a dedicated tool.",
 
     solution:
-      "A dashboard on top of a backend API: manage target URLs and proxies, pick HTTP or browser mode, set the proxy strategy (fixed, round robin, random), batch size, and concurrency — then watch summaries, per-proxy breakdowns, daily charts, and full execution history.",
+      "A dashboard on top of a backend API: manage target URLs and proxies, pick HTTP or Playwright-powered browser mode, set the proxy strategy (fixed, round robin, random), batch size, and concurrency — then watch summaries, per-proxy breakdowns, daily charts, and full execution history.",
 
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
+      "Playwright",
       "Tailwind CSS",
       "shadcn/ui",
       "REST API",
@@ -828,6 +829,7 @@ export const projects: Project[] = [
       "Target URL Management",
       "Per-URL Execution Settings",
       "HTTP / Browser / Random Modes",
+      "Playwright-based Browser Mode",
       "Batch Execution with Concurrency",
       "Proxy Management",
       "Proxy Health Checks",
@@ -843,6 +845,7 @@ export const projects: Project[] = [
     architecture: [
       "Next.js + TypeScript Dashboard",
       "Dedicated Backend API (private repository)",
+      "Playwright-driven Browser Execution",
       "REST /api/v1 Boundary",
       "Typed API Client Layer",
       "Live Data with no-store Fetching",
@@ -850,6 +853,7 @@ export const projects: Project[] = [
 
     engineeringDecisions: [
       "Kept execution logic and scheduling on the backend; the dashboard only manages configuration and reads results",
+      "Ran browser-mode requests through Playwright, with per-run settings for visible browser, scrolling, delays, and navigation timeouts",
       "Modeled execution settings per target URL instead of a global configuration",
       "Made proxy strategies (fixed, round robin, random) backend decisions rather than client logic",
       "Designed a typed API client so every endpoint and payload is checked at compile time",
