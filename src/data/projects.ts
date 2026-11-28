@@ -795,6 +795,83 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "reqsender",
+    title: "Request Sender",
+    category: "Full-Stack / Automation",
+    tagline: "Request automation dashboard with proxy rotation and execution analytics",
+
+    description:
+      "A full-stack tool for running batched requests against target URLs — over plain HTTP or a real browser — with proxy rotation, configurable execution settings, and live execution analytics.",
+
+    role:
+      "Designed and built the full product: the Next.js dashboard frontend and the backend API behind it.",
+
+    scope:
+      "Target URL management, per-URL execution settings, proxy management with health checks, batch executions with count and concurrency, and analytics for every run.",
+
+    problem:
+      "Sending repeated requests to a set of URLs reliably — through rotating proxies, with results you can actually analyze — is fiddly to do by hand and needs a dedicated tool.",
+
+    solution:
+      "A dashboard on top of a backend API: manage target URLs and proxies, pick HTTP or browser mode, set the proxy strategy (fixed, round robin, random), batch size, and concurrency — then watch summaries, per-proxy breakdowns, daily charts, and full execution history.",
+
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "REST API",
+    ],
+
+    features: [
+      "Target URL Management",
+      "Per-URL Execution Settings",
+      "HTTP / Browser / Random Modes",
+      "Batch Execution with Concurrency",
+      "Proxy Management",
+      "Proxy Health Checks",
+      "Fixed / Round Robin / Random Strategies",
+      "Direct or Proxy Connection",
+      "Browser Automation Settings",
+      "Execution Summary & Success Rate",
+      "Per-Proxy Execution Breakdown",
+      "Daily Analytics (Timezone-aware)",
+      "Execution History",
+    ],
+
+    architecture: [
+      "Next.js + TypeScript Dashboard",
+      "Dedicated Backend API (private repository)",
+      "REST /api/v1 Boundary",
+      "Typed API Client Layer",
+      "Live Data with no-store Fetching",
+    ],
+
+    engineeringDecisions: [
+      "Kept execution logic and scheduling on the backend; the dashboard only manages configuration and reads results",
+      "Modeled execution settings per target URL instead of a global configuration",
+      "Made proxy strategies (fixed, round robin, random) backend decisions rather than client logic",
+      "Designed a typed API client so every endpoint and payload is checked at compile time",
+      "Made proxy health checks first-class: status code and latency per proxy",
+      "Kept daily analytics timezone-aware so reports match real days",
+    ],
+
+    challenges: [
+      "Balancing batch size and concurrency without overwhelming targets or proxies",
+      "Making browser-mode settings (scroll, delays, timeouts) understandable in the UI",
+      "Presenting per-proxy and per-mode analytics in one coherent dashboard",
+    ],
+
+    screenshots: [],
+    gifs: [],
+
+    github: "https://github.com/arayina/reqsender-frontend",
+
+    status: "active",
+    featured: false,
+  },
+  {
     slug: "rag",
     title: "RAG / AI Engineering",
     category: "AI Engineering",

@@ -194,6 +194,24 @@ const fa: Record<string, ProjectCopy> = {
         engineeringDecisions: ["نگه داشتن OpenRouter API key روی server با integration از طریق Next.js route handler","استفاده از streamText در Vercel AI SDK برای ارائه خروجی به‌صورت text stream","ارسال پیام‌های قبلی در هر request برای حفظ context چندمرحله‌ای","به‌روزرسانی تدریجی پیام assistant به‌جای انتظار برای پاسخ کامل","استفاده از AbortController برای توقف generation بدون حذف پاسخ partial","جدا کردن conversation state از UI با Zustand persistent","ذخیره chatها و active conversation در local storage برای حفظ continuity پس از refresh","امکان edit و regenerate پیام‌های کاربر و truncate کردن conversation بعد از نقطه ویرایش","استفاده از typeهای مشخص TypeScript برای chat، message و role","استفاده از Markdown rendering برای حفظ قالب‌بندی خروجی AI","جایگزینی prompt/confirm مرورگر با modalهای داخل application","استفاده از OpenRouter gateway مستقل برای کاهش coupling رابط کاربری به provider"],
         challenges: ["ارائه تعامل streaming به‌جای انتظار برای پاسخ کامل مدل","خارج نگه داشتن credentialهای مدل از browser","حفظ context منسجم چندمرحله‌ای در چند conversation محلی","هماهنگ کردن محتوای streaming assistant با conversation فعال و persistent","توقف generation در حالی که پاسخ دریافت‌شده حفظ شود","ویرایش پیام قبلی بدون خراب شدن history مکالمه","مدیریت چند chat بدون پیچیده کردن رابط کاربری"],
     },
+    reqsender: {
+        category: "فول‌استک / اتوماسیون",
+        tagline: "داشبورد اتوماسیون درخواست با چرخش پروکسی و تحلیل اجرا",
+        description:
+            "ابزاری فول‌استک برای اجرای دسته‌ای درخواست به سمت URLهای هدف — از طریق HTTP یا مرورگر واقعی — با چرخش پروکسی، تنظیمات اجرای قابل تنظیم و تحلیل زنده‌ی نتایج.",
+        role:
+            "کل محصول را خودم طراحی و ساختم: داشبورد فرانت‌اند با Next.js و بک‌اند API پشت آن.",
+        scope:
+            "مدیریت URLهای هدف، تنظیمات اجرای هر URL، مدیریت پروکسی با health check، اجرای دسته‌ای با تعداد و concurrency، و تحلیل کامل هر اجرا.",
+        problem:
+            "ارسال تکراری درخواست‌ها به مجموعه‌ای از URLها — قابل اعتماد، با چرخش پروکسی و با نتایج قابل تحلیل — به‌صورت دستی سخت است و به یک ابزار اختصاصی نیاز دارد.",
+        solution:
+            "یک داشبورد روی یک بک‌اند API: URLها و پروکسی‌ها را مدیریت می‌کنی، حالت HTTP یا مرورگر را انتخاب می‌کنی، استراتژی پروکسی (fixed، round robin، random)، تعداد و concurrency را تنظیم می‌کنی — و بعد خلاصه‌ها، تفکیک هر پروکسی، نمودارهای روزانه و تاریخچه‌ی کامل اجراها را می‌بینی.",
+        features: ["مدیریت URL هدف","تنظیمات اجرای هر URL","حالت‌های HTTP / Browser / Random","اجرای دسته‌ای با Concurrency","مدیریت پروکسی","Health Check پروکسی","استراتژی‌های Fixed / Round Robin / Random","اتصال مستقیم یا پروکسی","تنظیمات اتوماسیون مرورگر","خلاصه اجرا و نرخ موفقیت","تفکیک اجرا بر اساس پروکسی","تحلیل روزانه با پشتیبانی Timezone","تاریخچه اجراها"],
+        architecture: ["داشبورد Next.js + TypeScript","بک‌اند API اختصاصی (ریپوی خصوصی)","مرز REST /api/v1","لایه Typed برای ارتباط با API","داده‌ی زنده با fetch بدون کش"],
+        engineeringDecisions: ["منطق اجرا و زمان‌بندی در بک‌اند ماند؛ داشبورد فقط تنظیمات را مدیریت و نتایج را می‌خواند","مدل‌سازی تنظیمات اجرا برای هر URL به‌جای تنظیمات سراسری","استراتژی‌های پروکسی (fixed، round robin، random) به‌عنوان تصمیم بک‌اند، نه منطق کلاینت","طراحی لایه Typed API تا هر endpoint و payload در زمان کامپایل بررسی شود","health check به‌عنوان بخش اصلی: وضعیت کد و latency هر پروکسی","تحلیل روزانه با پشتیبانی timezone تا گزارش‌ها با روزهای واقعی همخوان باشند"],
+        challenges: ["متعادل کردن تعداد batch و concurrency بدون فشار بیش از حد به مقصدها و پروکسی‌ها","قابل فهم کردن تنظیمات حالت مرورگر (scroll، تاخیرها، timeout) در UI","نمایش تحلیل‌های per-proxy و per-mode در یک داشبورد منسجم"],
+    },
 };
 
 export function getLocalizedProject(project: Project, language: string): Project {
