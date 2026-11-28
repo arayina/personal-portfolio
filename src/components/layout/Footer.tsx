@@ -33,7 +33,7 @@ export default function Footer() {
               <Mail className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
-              href="https://github.com/mistrs2p"
+              href="https://github.com/arayina"
               target="_blank"
               rel="noreferrer"
               aria-label={t("footer.github")}

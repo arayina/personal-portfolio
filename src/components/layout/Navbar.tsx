@@ -103,7 +103,7 @@ export default function Navbar() {
           <ThemeToggle />
           <LanguageSwitcher />
           <a
-            href="https://github.com/mistrs2p"
+            href="https://github.com/arayina"
             target="_blank"
             rel="noreferrer"
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:outline-none"
@@ -154,7 +154,7 @@ export default function Navbar() {
             <ThemeToggle />
             <LanguageSwitcher />
             <a
-              href="https://github.com/mistrs2p"
+              href="https://github.com/arayina"
               target="_blank"
               rel="noreferrer"
               className="flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-border bg-card text-sm text-muted-foreground transition-colors hover:text-foreground"

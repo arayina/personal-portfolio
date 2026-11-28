@@ -110,7 +110,7 @@ export default function Home() {
               </Link>
 
               <a
-                href="https://github.com/mistrs2p"
+                href="https://github.com/arayina"
                 target="_blank"
                 rel="noreferrer"
                 className={buttonVariants({

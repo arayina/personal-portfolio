@@ -16,8 +16,8 @@ export default function Contact() {
     },
     {
       key: "github",
-      value: "github.com/mistrs2p",
-      href: "https://github.com/mistrs2p",
+      value: "github.com/arayina",
+      href: "https://github.com/arayina",
       icon: Github,
       external: true,
     },
