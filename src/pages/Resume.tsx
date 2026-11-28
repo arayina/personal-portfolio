@@ -9,6 +9,7 @@ import { experiences } from "@/data/experience";
 import { projects } from "@/data/projects";
 
 const resumeUrl = "/resume/Mahdi-Mousavi-Resume.pdf";
+const resumeDocxUrl = "/resume/Mahdi-Mousavi-Resume.docx";
 
 const skillGroups = [
   {
@@ -72,12 +73,12 @@ export default function Resume() {
                 </a>
                 <a
                   className="transition-colors hover:text-brand"
-                  href="https://github.com/mistrs2p"
+                  href="https://github.com/arayina"
                   target="_blank"
                   rel="noreferrer"
                   dir="auto"
                 >
-                  github.com/mistrs2p
+                  github.com/arayina
                 </a>
               </div>
             </div>
@@ -104,6 +105,17 @@ export default function Resume() {
               >
                 <Download className="me-2 h-4 w-4" aria-hidden="true" />
                 {t("resume.download")}
+              </a>
+              <a
+                href={resumeDocxUrl}
+                download
+                className={buttonVariants({
+                  variant: "outline",
+                  className: "h-10 rounded-xl border-border bg-card px-4 text-foreground hover:bg-muted",
+                })}
+              >
+                <FileText className="me-2 h-4 w-4" aria-hidden="true" />
+                {t("resume.wordDoc")}
               </a>
             </div>
           </div>
