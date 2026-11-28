@@ -8,8 +8,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { experiences } from "@/data/experience";
 import { projects } from "@/data/projects";
 
-const resumeUrl = "/resume/Mahdi-Mousavi-Resume.pdf";
-const resumeDocxUrl = "/resume/Mahdi-Mousavi-Resume.docx";
+const resumeUrl = "/resume/Arayina.pdf";
+const resumeDocxUrl = "/resume/Arayina.docx";
 
 const skillGroups = [
   {
