@@ -19,6 +19,7 @@ import ProjectRole from "@/components/projects/ProjectRole";
 import ProjectScope from "@/components/projects/ProjectScope";
 import ProjectSystemArchitecture from "@/components/projects/ProjectSystemArchitecture";
 import ProjectWorkflow from "@/components/projects/ProjectWorkflow";
+import { AmbientAura } from "@/components/shared/MotionPrimitives";
 
 import { projects } from "@/data/projects";
 import { getLocalizedProject } from "@/i18n/projectTranslations";
@@ -58,10 +59,7 @@ export default function ProjectDetails() {
 
     return (
         <div className="relative min-h-screen overflow-hidden">
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-brand/10 blur-[140px]"
-            />
+            <AmbientAura tone="brand" />
 
             <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
                 <ProjectHero project={localizedProject} />

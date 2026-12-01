@@ -31,6 +31,8 @@ const en = {
     linkedin: "LinkedIn",
     rights: "© {{year}} Mahdi Mousavi. All rights reserved.",
     location: "Qom, Iran — open to remote work",
+    navigation: "Explore",
+    backToTop: "Back to top",
   },
   resume: {
     eyebrow: "Resume",
@@ -123,6 +125,24 @@ const en = {
     aiDescription:
       "Exploring LLM applications, RAG, embeddings, vector search, and practical AI integration into real software products.",
     exploreAiWork: "Explore AI work",
+    metrics: {
+      experienceValue: "12+ yrs",
+      experienceLabel: "Engineering Experience",
+      architectureValue: "End-to-End",
+      architectureLabel: "UI, API, Data & DevOps",
+      focusValue: "AI + Web",
+      focusLabel: "Production Systems",
+    },
+    skillsEyebrow: "Technical Matrix",
+    skillsTitle: "Tools & technologies across the stack",
+    ctaBand: {
+      eyebrow: "Let's collaborate",
+      title: "Have a product or engineering challenge in mind?",
+      description:
+        "I'm open to senior frontend, full-stack, and product engineering collaborations.",
+      primary: "Get in touch",
+      secondary: "View resume",
+    },
   },
   about: {
     eyebrow: "About me",
@@ -176,6 +196,13 @@ const en = {
     githubAria: "Open {{title}} GitHub repository",
     thumbnailAlt: "{{title}} preview",
     count: "{{count}} projects",
+    flagship: "Flagship Case Study",
+    filters: {
+      all: "All",
+      enterprise: "Enterprise",
+      fullstack: "Full-Stack",
+      ai: "AI & LLM",
+    },
     badges: {
       demo: "Demo",
       comingSoon: "Coming soon",
@@ -278,12 +305,31 @@ const en = {
       eyebrow: "Engineering Impact",
       title: "Engineering decisions that shaped the platform",
       description: "The project required more than feature development. The frontend architecture had to remain reusable, maintainable, and capable of evolving with the product.",
+      items: {
+        architecture: {
+          title: "Architecture",
+          description: "A modular and reusable frontend structure designed to support a growing multi-module product.",
+        },
+        scalability: {
+          title: "Scalability",
+          description: "Server-side search, filtering, sorting, and pagination for handling complex data-heavy tables.",
+        },
+        maintainability: {
+          title: "Maintainability",
+          description: "Reusable UI components, repository-based API communication, and configurable form infrastructure.",
+        },
+        evolution: {
+          title: "Product Evolution",
+          description: "Migration from Vue.js to React while continuing to evolve the platform's frontend architecture.",
+        },
+      },
     },
   },
   contact: {
     eyebrow: "Get in touch",
     title: "Let's connect.",
     description: "Interested in a project, collaboration, or simply want to talk about technology and software engineering?",
+    availability: "Open to remote & senior roles",
     email: "Email",
     github: "GitHub",
     linkedin: "LinkedIn",
@@ -292,6 +338,8 @@ const en = {
     addTelegram: "Add your Telegram profile",
     connect: "Connect",
     preferEmail: "Prefer email?",
+    copyEmail: "Copy email",
+    copied: "Copied to clipboard",
   },
   experience: {
     periods: {
