@@ -20,7 +20,11 @@ function matchesFilter(project: Project, filter: FilterKey): boolean {
   if (filter === "all") return true;
   if (filter === "enterprise") return project.slug === "neco";
   if (filter === "fullstack") {
-    return project.slug === "pomodoro" || project.slug === "ketabdaneh";
+    return (
+      project.slug === "pomodoro" ||
+      project.slug === "ketabdaneh" ||
+      project.slug === "reqsender"
+    );
   }
   return project.slug === "ai-chat" || project.slug === "rag";
 }

@@ -1,8 +1,8 @@
 const en = {
   meta: {
-    title: "Mahdi Mousavi | Senior Frontend / Full-Stack Developer",
+    title: "Mahdi Mousavi | Senior Software Engineer",
     description:
-      "Mahdi Mousavi — Senior Frontend / Full-Stack Developer building products from idea to production.",
+      "Mahdi Mousavi — Senior Software Engineer building full-stack, AI-powered products from idea to production.",
   },
   nav: {
     about: "About",
@@ -25,7 +25,7 @@ const en = {
     label: "Language",
   },
   footer: {
-    role: "Senior Frontend & Full-Stack Developer",
+    role: "Senior Software Engineer · Full-Stack & AI",
     email: "Email",
     github: "GitHub",
     linkedin: "LinkedIn",
@@ -36,12 +36,13 @@ const en = {
   },
   resume: {
     eyebrow: "Resume",
-    title: "Senior Frontend / Full-Stack Developer",
+    title: "Senior Software Engineer",
     summary:
-      "12 years of experience building web applications across frontend, backend, databases, architecture, and deployment, with a strong focus on React, TypeScript, enterprise UI engineering, and AI integrations.",
+      "Software engineer with 12 years of experience — a frontend specialist now building full-stack, AI-powered applications with React, Next.js, Node.js, FastAPI, and modern AI integration.",
     location: "Qom, Iran",
     viewPdf: "View PDF",
-    download: "Download",
+    download: "Download PDF",
+    wordDoc: "Word (.docx)",
     viewCaseStudy: "View case study",
     english: "English — Professional",
     sections: {
@@ -71,11 +72,11 @@ const en = {
   },
   home: {
     status: "Building & learning continuously",
-    eyebrow: "Senior Frontend / Full-Stack Developer",
+    eyebrow: "Senior Software Engineer",
     heroTitle: "I build products",
     heroTitleAccent: "from idea to production.",
     heroDescription:
-      "I work across frontend, backend, databases, infrastructure, deployment, and AI-powered applications — turning complex requirements into practical software.",
+      "I've spent 12 years building web applications — frontend, backend, databases, infrastructure, and lately a fair amount of AI. What I enjoy most is taking something from a rough idea to software that actually works in production.",
     heroImageAlt: "Preview of the Arayina engineering workspace",
     exploreProjects: "Explore Projects",
     viewResume: "View Resume",
@@ -111,7 +112,7 @@ const en = {
     howIWork: "How I work",
     engineeringBeyondUi: "Engineering beyond the UI.",
     positioning:
-      "My work goes beyond implementing interfaces. I enjoy understanding the problem, designing the architecture, connecting the layers, and taking software all the way to production.",
+      "A clean interface is only the visible part of the job. The part I really enjoy is everything behind it: understanding the problem, designing the architecture, connecting the layers, and staying with it until it runs in production.",
     principles: {
       maintainability: "Maintainability",
       scalability: "Scalability",
@@ -123,7 +124,7 @@ const en = {
     currentFocus: "Currently exploring",
     aiTitle: "AI Engineering & intelligent applications",
     aiDescription:
-      "Exploring LLM applications, RAG, embeddings, vector search, and practical AI integration into real software products.",
+      "Right now I'm deep in AI engineering: LLM applications, RAG, embeddings, vector search — and figuring out where AI genuinely helps a real product, beyond the hype.",
     exploreAiWork: "Explore AI work",
     metrics: {
       experienceValue: "12+ yrs",
@@ -148,15 +149,15 @@ const en = {
     eyebrow: "About me",
     heroTitle: "Building software beyond the interface.",
     heroDescription:
-      "I’m a Senior Frontend and Full-Stack Developer with extensive experience building web applications and working across the full software development lifecycle.",
+      "I'm a Senior Software Engineer. I spent over a decade specializing in frontend, and today I build full-stack, AI-powered products — usually staying with a project from its first requirements to the moment it goes live.",
     howIWork: {
       title: "How I work",
       paragraph1:
-        "I enjoy taking a product from requirements and technical design through frontend and backend development, database integration, testing, deployment, and production support.",
+        "When I pick up a problem, I like to stay with it the whole way: understanding the requirements, designing how it should work, building the frontend and backend, wiring up the database, testing, deploying, and then keeping it healthy in production.",
       paragraph2:
-        "My main background is in JavaScript and TypeScript, with experience across modern frontend frameworks, backend technologies, databases, infrastructure, and AI-powered applications.",
+        "My home turf is JavaScript and TypeScript, but the toolbox keeps growing: React and Next.js on the frontend, Node.js and Python on the backend, SQL databases, Docker on Linux servers, and more recently LLM-powered features.",
       paragraph3:
-        "I also value collaboration, technical discussions, knowledge sharing, continuous learning, and creating an environment where team members can grow together.",
+        "I care about the people side of the job too — honest technical discussions, sharing what I know, learning from the team, and helping create an environment where everyone can grow.",
       cta: "View my experience",
     },
     team: {

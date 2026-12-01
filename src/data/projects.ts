@@ -73,22 +73,22 @@ export const projects: Project[] = [
     tagline: "Client application for complex industrial project workflows",
 
     description:
-      "A large-scale enterprise platform used by industrial organizations to plan, execute, monitor, and control complex projects and operational processes.",
+      "The enterprise platform industrial organizations use to run complex projects day to day — hierarchical programs, tasks, approvals, dynamic forms, meetings, and every operational workflow in between.",
 
-    role: "Frontend Developer responsible for the development, evolution, maintenance, and production deployment of the Neco Client application.",
+    role: "I'm the frontend developer on the Neco Client: I build it, evolve it, keep it maintainable, and deploy it to production.",
 
     scope:
-      "The Client application supports project execution and operational workflows, including program design, task and issue management, dynamic forms, workflow-driven reviews, meetings, letters, Kanban operations, advanced data exploration, and AI-assisted interactions.",
+      "The Client application is where the work actually happens: designing programs, managing tasks and issues, filling dynamic forms, running workflow-driven reviews, meetings and letters, working Kanban boards, digging through data, and lately using AI-assisted features.",
 
     problem:
-      "The Client application needed to present and manage complex business processes involving hierarchical planning, weighted programs, dynamic forms, multi-step workflows, approvals, task execution, and large amounts of operational data.",
+      "Industrial projects here are complex in a very structured way: weighted program trees, multi-step approvals, forms whose fields differ from project to project, and datasets large enough to bring a naive table to its knees. The client app had to make all of this usable for real people.",
 
     solution:
-      "A structured React-based frontend with reusable components, metadata-driven forms, repository-based API communication, server-side data grids, workflow-aware UI state management, advanced search and filtering, and integrated AI interactions.",
+      "A structured React frontend built for reuse: a metadata-driven form engine, a repository layer that keeps API communication in one place, server-side grids for the heavy data, UI state that follows the backend's workflow instead of fighting it, and integrated AI interactions.",
 
     caseStudy: {
       context:
-        "Neco is used to follow industrial projects from initial planning and program definition through execution, approvals, operational activities, and completion.",
+        "Neco follows an industrial project from the day it's defined — planning, program structure, execution, approvals, day-to-day operations — until the work is done.",
 
       workflow: [
         "Define projects and programs",
@@ -287,22 +287,22 @@ export const projects: Project[] = [
       "A full-stack productivity workspace built around focused work sessions",
 
     description:
-      "A full-stack productivity application designed around focused work sessions, task-based Pomodoro timing, configurable focus profiles, productivity statistics, and secure account management.",
+      "A productivity app built end-to-end around one simple idea: focused work sessions. Pick a task, start the timer, actually focus — and watch your streaks and stats grow.",
 
-    role: "Full-Stack Developer responsible for designing and implementing the application end-to-end across the Next.js frontend and NestJS backend.",
+    role: "Designed and built the whole thing myself — Next.js frontend, NestJS backend, database, auth, and deployment.",
 
     scope:
-      "A user-facing productivity workspace combining focused work sessions, task management, configurable focus profiles, progress analytics, authentication, social login, and two-factor security.",
+      "Everything a focus session needs: tasks, configurable focus profiles, a timer that survives page refreshes, daily and weekly stats, and a secure account behind all of it.",
 
     problem:
-      "The project was created to explore a practical productivity workflow centered around focused work sessions while also providing a realistic full-stack environment for implementing authentication, security, persistence, state management, and production-oriented application structure.",
+      "I wanted a Pomodoro tool that fits how I actually work — and a serious full-stack playground to do authentication, security, persistence, and state management the right way, not the tutorial way.",
 
     solution:
-      "A separate Next.js frontend and NestJS REST API backed by PostgreSQL, combining a persistent client-side timer, user-scoped tasks and sessions, configurable focus profiles, statistics, secure cookie-based authentication, social login, and TOTP-based two-factor authentication.",
+      "A Next.js frontend talking to a NestJS REST API over PostgreSQL. The timer survives page refreshes, tasks and sessions belong to you alone, auth runs on httpOnly cookies with Google and GitHub login, and 2FA works with any authenticator app.",
 
     caseStudy: {
       context:
-        "The first product capability is a Pomodoro-based focus timer, with the broader direction of evolving the application into a practical workspace for focused work and productivity tracking.",
+        "It starts with a Pomodoro timer done properly, and grows into a workspace for focused work and productivity tracking.",
 
       workflow: [
         "Create an account or sign in with email/password, Google, or GitHub",
@@ -440,11 +440,11 @@ export const projects: Project[] = [
     repositories: [
       {
         label: "Frontend",
-        url: "https://github.com/mistrs2p/pomodoro-next-app",
+        url: "https://github.com/arayina/pomodoro-next-app",
       },
       {
         label: "Backend",
-        url: "https://github.com/mistrs2p/pomodoro-nest",
+        url: "https://github.com/arayina/pomodoro-nest",
       },
     ],
 
@@ -462,23 +462,23 @@ export const projects: Project[] = [
     tagline: "Branch operations management system",
 
     description:
-      "An actively developed branch operations management system designed to organize people, events, assignments, scheduling, and operational visibility for branch managers.",
+      "A system I'm building for a real branch of a real organization: people, events, assignments, and scheduling — everything the manager needs to know at a glance.",
 
     role:
-      "Full-Stack Developer responsible for designing and implementing the application across the Next.js frontend, FastAPI backend, database, background services, deployment stack, and engineering infrastructure.",
+      "I design and build every part of it myself: the Next.js frontend, the FastAPI backend, the database, background services, and the deployment stack that keeps it running.",
 
     scope:
-      "A branch operations workspace centered around people, events, event assignments, calendar scheduling, authentication, role-based access control, and manager visibility, with additional operational modules still under development.",
+      "The current core: people, events, assignments, weekly scheduling, authentication and role-based access, and a consolidated view for the manager. More operational modules are on the way.",
 
     problem:
-      "Branch managers need visibility into events, responsibilities, assignments, and operational status without continuously following up with people manually. The system is being built to make branch operations more organized and predictable, especially when the manager is not physically present.",
+      "Running a branch is mostly follow-up: who is responsible for what, whether the event is covered, who did what. I'm building this so the manager can open one dashboard and see the real state of operations — even when they're not physically there.",
 
     solution:
-      "A modular full-stack application that centralizes people, events, assignments, and scheduling behind a Next.js frontend and FastAPI API, with PostgreSQL persistence and production-oriented infrastructure for authentication, authorization, background jobs, notifications, observability, backups, and deployment verification.",
+      "A modular monolith that keeps people, events, assignments, and scheduling in one place behind a Next.js frontend and a FastAPI API — with PostgreSQL underneath, background notifications, health checks, backups, and a deployment setup that keeps the public surface small and the internals private.",
 
     caseStudy: {
       context:
-        "Ketabdaneh is a branch operations management system for a single branch. The current MVP is centered on creating events, assigning people to event responsibilities, displaying scheduled events in a calendar, and giving the manager a consolidated operational view.",
+        "Ketabdaneh manages the daily operations of a single branch. The current MVP is simple on purpose: create events, assign people to responsibilities, show the week in a calendar, and give the manager one consolidated view.",
 
       workflow: [
         "Create an event",
@@ -626,7 +626,7 @@ export const projects: Project[] = [
 
     gifs: [],
 
-    github: "https://github.com/mistrs2p/ketabdan-ms",
+    github: undefined,
 
     liveDemo: undefined,
 
@@ -640,23 +640,23 @@ export const projects: Project[] = [
     tagline: "A streaming AI chat interface powered by OpenRouter",
 
     description:
-      "A focused AI chat application built with Next.js, React, TypeScript, Zustand, and the Vercel AI SDK, using OpenRouter as the model gateway and Gemini 2.5 Flash for streamed responses.",
+      "A clean AI chat app: streamed answers from Gemini 2.5 Flash through OpenRouter, multiple local conversations, editable messages, and full control over generation.",
 
     role:
-      "Full-Stack Developer responsible for designing and implementing the application UI, client-side conversation state, chat management flows, streaming response handling, and server-side LLM integration.",
+      "Designed and built it end-to-end: the UI, the conversation state, the streaming handling, and the server-side LLM integration.",
 
     scope:
-      "A lightweight conversational AI workspace with multiple persisted local conversations, multi-turn context, streamed model responses, Markdown rendering, message editing and regeneration, chat management, and a responsive sidebar.",
+      "Everything a real chat needs: several conversations kept locally, multi-turn context, streamed Markdown answers, editing and regenerating messages, and a sidebar to manage it all.",
 
     problem:
-      "A conversational AI interface needs to feel immediate while keeping model API credentials out of the browser, preserving conversation context, and giving users practical control over their conversations and generated responses.",
+      "Talking to a model should feel instant. Under the hood that means API credentials never touch the browser, context stays coherent across turns, and users can stop, edit, and regenerate without breaking the conversation.",
 
     solution:
-      "A Next.js application with a persistent Zustand conversation store, a server-side API route using the Vercel AI SDK, OpenRouter as the model gateway, streamed text responses, Markdown rendering, and client-side controls for chat creation, rename, deletion, message editing, regeneration, and generation cancellation.",
+      "A Next.js app with a persisted Zustand store for conversations, a server route that streams responses through the Vercel AI SDK and OpenRouter, Markdown rendering, and client controls for renaming, deleting, editing, regenerating, and stopping generation mid-stream.",
 
     caseStudy: {
       context:
-        "The project focuses on the core interaction loop of an AI assistant while also exploring the state-management and UX concerns that appear in a multi-conversation AI application: persistent history, multi-turn context, streaming, regeneration, editing, and generation control.",
+        "The project is about the core loop of talking to an AI — and the state and UX problems that only show up once you have history, multiple conversations, streaming, editing, and regeneration to juggle.",
 
       workflow: [
         "Create a new chat or continue an existing local conversation",
@@ -789,10 +789,98 @@ export const projects: Project[] = [
     ],
     gifs: [],
 
-    github: "https://github.com/mistrs2p/Free-AI-Chatbot",
+    github: "https://github.com/arayina/Free-AI-Chatbot",
 
     status: "completed",
     featured: true,
+  },
+  {
+    slug: "reqsender",
+    title: "Request Sender",
+    category: "Full-Stack / Automation",
+    tagline: "Request automation dashboard with proxy rotation and execution analytics",
+
+    description:
+      "A full-stack tool for running batched requests against target URLs — over plain HTTP or a real Playwright-driven browser — with proxy rotation, configurable execution settings, and live execution analytics.",
+
+    role:
+      "Designed and built the full product: the Next.js dashboard frontend and the backend API behind it.",
+
+    scope:
+      "Target URL management, per-URL execution settings, proxy management with health checks, batch executions with count and concurrency, and analytics for every run.",
+
+    problem:
+      "Sending repeated requests to a set of URLs reliably — through rotating proxies, with results you can actually analyze — is fiddly to do by hand and needs a dedicated tool.",
+
+    solution:
+      "A dashboard on top of a backend API: manage target URLs and proxies, pick HTTP or Playwright-powered browser mode, set the proxy strategy (fixed, round robin, random), batch size, and concurrency — then watch summaries, per-proxy breakdowns, daily charts, and full execution history.",
+
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Playwright",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "REST API",
+    ],
+
+    features: [
+      "Target URL Management",
+      "Per-URL Execution Settings",
+      "HTTP / Browser / Random Modes",
+      "Playwright-based Browser Mode",
+      "Batch Execution with Concurrency",
+      "Proxy Management",
+      "Proxy Health Checks",
+      "Fixed / Round Robin / Random Strategies",
+      "Direct or Proxy Connection",
+      "Browser Automation Settings",
+      "Execution Summary & Success Rate",
+      "Per-Proxy Execution Breakdown",
+      "Daily Analytics (Timezone-aware)",
+      "Execution History",
+    ],
+
+    architecture: [
+      "Next.js + TypeScript Dashboard",
+      "Dedicated Backend API (private repository)",
+      "Playwright-driven Browser Execution",
+      "REST /api/v1 Boundary",
+      "Typed API Client Layer",
+      "Live Data with no-store Fetching",
+    ],
+
+    engineeringDecisions: [
+      "Kept execution logic and scheduling on the backend; the dashboard only manages configuration and reads results",
+      "Ran browser-mode requests through Playwright, with per-run settings for visible browser, scrolling, delays, and navigation timeouts",
+      "Modeled execution settings per target URL instead of a global configuration",
+      "Made proxy strategies (fixed, round robin, random) backend decisions rather than client logic",
+      "Designed a typed API client so every endpoint and payload is checked at compile time",
+      "Made proxy health checks first-class: status code and latency per proxy",
+      "Kept daily analytics timezone-aware so reports match real days",
+    ],
+
+    challenges: [
+      "Balancing batch size and concurrency without overwhelming targets or proxies",
+      "Making browser-mode settings (scroll, delays, timeouts) understandable in the UI",
+      "Presenting per-proxy and per-mode analytics in one coherent dashboard",
+    ],
+
+    screenshots: [],
+    gifs: [],
+
+    github: "https://github.com/arayina/reqsender-frontend",
+
+    repositories: [
+      {
+        label: "Frontend",
+        url: "https://github.com/arayina/reqsender-frontend",
+      },
+    ],
+
+    status: "active",
+    featured: false,
   },
   {
     slug: "rag",

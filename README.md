@@ -2,7 +2,7 @@
 
 # Mahdi Mousavi — Developer Portfolio & Case Studies
 
-**Senior Frontend & Full-Stack Developer** · Building software products from idea to production.
+**Senior Software Engineer** · Building full-stack, AI-powered products from idea to production.
 
 [![Live Site](https://img.shields.io/badge/Live-intro.aromerald.ir-1d4ed8?style=flat-square&logo=vercel&logoColor=white)](https://intro.aromerald.ir/)
 [![React](https://img.shields.io/badge/React-19-087ea4?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
@@ -39,7 +39,7 @@ A modern, bilingual developer portfolio and engineering case-study platform buil
 - **60fps GPU-Accelerated Micro-interactions**
   - `MotionConfig` with `reducedMotion="user"` compliance, spring scroll-progress bar, `layoutId` active navigation/filter pills, viewport reveals, and CSS-variable-driven `SpotlightCard` hover glow (zero React re-renders on pointer move).
 - **Interactive Resume & Contact Experience**
-  - Structured technical skills matrix, career timeline, downloadable PDF resume (`/resume/Mahdi-Mousavi-Resume.pdf`), and one-click email copy feedback.
+  - Structured technical skills matrix, career timeline, downloadable PDF & Word (`.docx`) resumes (`/resume/Arayina.pdf`, `/resume/Arayina.docx`), and one-click email copy feedback.
 
 ---
 
@@ -74,9 +74,10 @@ A modern, bilingual developer portfolio and engineering case-study platform buil
 ```text
 .
 ├── .github/workflows/deploy.yml   # GitHub Pages CI/CD pipeline
+├── portfolio-presentations/       # Project portfolio presentation decks (.pptx)
 ├── public/
 │   ├── projects/                  # Project thumbnails and case-study screenshots
-│   └── resume/                    # Downloadable PDF resume
+│   └── resume/                    # Downloadable PDF & DOCX resumes (Arayina.pdf / Arayina.docx)
 ├── src/
 │   ├── components/
 │   │   ├── layout/                # MainLayout (scroll bar + MotionConfig), Navbar, Footer
@@ -143,8 +144,8 @@ Pushing to `main` automatically triggers [.github/workflows/deploy.yml](.github/
 
 ## Author
 
-**Mahdi Mousavi** — Senior Frontend / Full-Stack Developer
+**Mahdi Mousavi** — Senior Software Engineer
 
 - Website: [intro.aromerald.ir](https://intro.aromerald.ir/)
-- GitHub: [@mistrs2p](https://github.com/mistrs2p)
+- GitHub: [@arayina](https://github.com/arayina)
 - Email: [MahdiMousavi40@gmail.com](mailto:MahdiMousavi40@gmail.com)
