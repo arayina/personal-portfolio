@@ -287,6 +287,28 @@ const fa = {
             "liveness، readiness، metrics، بررسی deployment و ابزار backup/restore به عملیات امن‌تر کمک می‌کنند.",
         },
       },
+      reqsender: {
+        description:
+          "یک پلتفرم اتوماسیون فول‌استک تفکیک‌شده که کنترل‌پنل Next.js را به موتور اجرای غیرهم‌زمان FastAPI، استخر محدود مرورگر Playwright و ذخیره‌سازی PostgreSQL متصل می‌کند.",
+        frontend: "فرانت‌اند Next.js",
+        backend: "API اجرای FastAPI",
+        database: "PostgreSQL",
+        sseStreaming: {
+          title: "استریم زنده‌ی SSE",
+          description:
+            "اجرای محدود با پنجره لغزان asyncio نتیجه‌ی هر درخواست و throughput را روی Server-Sent Events استریم می‌کند.",
+        },
+        browserPool: {
+          title: "استخر محدود مرورگر",
+          description:
+            "BrowserContextهای پایدار Playwright بر اساس هدف و پروکسی با target lease، LRU eviction و بازیابی.",
+        },
+        proxyRotation: {
+          title: "چرخش و سلامت پروکسی",
+          description:
+            "انتخاب fixed، round-robin و random با پشتیبانی احراز هویت HTTP/HTTPS/SOCKS و بررسی latency.",
+        },
+      },
     },
     links: { frontend: "فرانت‌اند", backend: "بک‌اند", liveDemo: "دموی آنلاین" },
     gallery: {

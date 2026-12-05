@@ -29,6 +29,10 @@ export default function ProjectSystemArchitecture({
     return <KetabdanehArchitecture t={t} />;
   }
 
+  if (project.slug === "reqsender") {
+    return <ReqSenderArchitecture t={t} />;
+  }
+
   return null;
 }
 
@@ -133,6 +137,56 @@ function KetabdanehArchitecture({ t }: { t: Translate }) {
           ),
           description: t(
             "projectDetails.systemArchitecture.ketabdaneh.operationalReadiness.description",
+          ),
+        },
+      ]}
+    />
+  );
+}
+
+function ReqSenderArchitecture({ t }: { t: Translate }) {
+  return (
+    <ArchitectureSection
+      eyebrow={t("projectDetails.systemArchitecture.eyebrow")}
+      title="Next.js → FastAPI → PostgreSQL"
+      description={t("projectDetails.systemArchitecture.reqsender.description")}
+      nodes={[
+        {
+          icon: Globe,
+          title: t("projectDetails.systemArchitecture.reqsender.frontend"),
+          items: ["React", "TypeScript", "Typed API Client", "SSE Stream Consumer", "Analytics UI"],
+        },
+        {
+          icon: Server,
+          title: t("projectDetails.systemArchitecture.reqsender.backend"),
+          items: ["REST + SSE API", "HTTPX Async", "Playwright Pool", "Proxy Rotation", "Services"],
+        },
+        {
+          icon: Database,
+          title: t("projectDetails.systemArchitecture.reqsender.database"),
+          items: ["SQLAlchemy", "Alembic", "Target URLs", "Proxies", "Executions"],
+        },
+      ]}
+      features={[
+        {
+          icon: Activity,
+          title: t("projectDetails.systemArchitecture.reqsender.sseStreaming.title"),
+          description: t(
+            "projectDetails.systemArchitecture.reqsender.sseStreaming.description",
+          ),
+        },
+        {
+          icon: Brain,
+          title: t("projectDetails.systemArchitecture.reqsender.browserPool.title"),
+          description: t(
+            "projectDetails.systemArchitecture.reqsender.browserPool.description",
+          ),
+        },
+        {
+          icon: LockKeyhole,
+          title: t("projectDetails.systemArchitecture.reqsender.proxyRotation.title"),
+          description: t(
+            "projectDetails.systemArchitecture.reqsender.proxyRotation.description",
           ),
         },
       ]}

@@ -287,6 +287,28 @@ const en = {
             "Liveness, readiness, metrics, deployment verification, and backup/restore tooling support safer operations.",
         },
       },
+      reqsender: {
+        description:
+          "A separated full-stack automation platform pairing a Next.js control plane with an async FastAPI execution engine, bounded Playwright browser contexts, and PostgreSQL persistence.",
+        frontend: "Next.js Frontend",
+        backend: "FastAPI Execution API",
+        database: "PostgreSQL",
+        sseStreaming: {
+          title: "Live SSE Streaming",
+          description:
+            "Bounded asyncio sliding-window execution streams per-request outcomes and throughput over Server-Sent Events.",
+        },
+        browserPool: {
+          title: "Bounded Browser Pool",
+          description:
+            "Persistent Playwright BrowserContexts keyed by target and proxy with target leases, LRU eviction, and recovery.",
+        },
+        proxyRotation: {
+          title: "Proxy Rotation & Health",
+          description:
+            "Fixed, round-robin, and random proxy selection with HTTP/HTTPS/SOCKS auth and latency health checks.",
+        },
+      },
     },
     links: { frontend: "Frontend", backend: "Backend", liveDemo: "Live Demo" },
     gallery: {

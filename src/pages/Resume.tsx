@@ -201,17 +201,34 @@ export default function Resume() {
                         →
                       </span>
                     </Link>
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        <Github className="h-4 w-4" aria-hidden="true" />
-                        GitHub
-                      </a>
-                    )}
+                    {project.repositories?.length
+                      ? project.repositories.map((repository) => (
+                          <a
+                            key={repository.url}
+                            href={repository.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                          >
+                            <Github className="h-4 w-4" aria-hidden="true" />
+                            {repository.label === "Frontend"
+                              ? t("projectDetails.links.frontend")
+                              : repository.label === "Backend"
+                                ? t("projectDetails.links.backend")
+                                : repository.label}
+                          </a>
+                        ))
+                      : project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                          >
+                            <Github className="h-4 w-4" aria-hidden="true" />
+                            GitHub
+                          </a>
+                        )}
                   </div>
                 </SpotlightCard>
               ))}

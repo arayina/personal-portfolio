@@ -798,73 +798,106 @@ export const projects: Project[] = [
     slug: "reqsender",
     title: "Request Sender",
     category: "Full-Stack / Automation",
-    tagline: "Request automation dashboard with proxy rotation and execution analytics",
+    tagline: "Request automation dashboard with proxy rotation, SSE streaming, and execution analytics",
 
     description:
-      "A full-stack tool for running batched requests against target URLs — over plain HTTP or a real Playwright-driven browser — with proxy rotation, configurable execution settings, and live execution analytics.",
+      "A full-stack request automation platform built with Next.js and FastAPI for running batched requests against target URLs — over async HTTPX or a managed Playwright browser pool — with SOCKS/HTTP proxy rotation, real-time SSE progress streaming, PostgreSQL persistence, and execution analytics.",
 
     role:
-      "Designed and built the full product: the Next.js dashboard frontend and the backend API behind it.",
+      "Designed and built the entire full-stack system end-to-end: the Next.js + TypeScript dashboard frontend and the FastAPI + PostgreSQL backend service.",
 
     scope:
-      "Target URL management, per-URL execution settings, proxy management with health checks, batch executions with count and concurrency, and analytics for every run.",
+      "Target URL management, persistent per-URL execution and proxy settings, SOCKS/HTTP proxy management with health checks, real-time streamed batch execution up to 20,000 requests with bounded concurrency, and execution analytics.",
 
     problem:
-      "Sending repeated requests to a set of URLs reliably — through rotating proxies, with results you can actually analyze — is fiddly to do by hand and needs a dedicated tool.",
+      "Sending repeated HTTP or real-browser requests across rotating proxies reliably — with live progress, bounded browser resources, persisted per-target configuration, and queryable analytics — quickly outgrows ad-hoc scripts and needs a dedicated full-stack architecture.",
 
     solution:
-      "A dashboard on top of a backend API: manage target URLs and proxies, pick HTTP or Playwright-powered browser mode, set the proxy strategy (fixed, round robin, random), batch size, and concurrency — then watch summaries, per-proxy breakdowns, daily charts, and full execution history.",
+      "A Next.js 16 dashboard backed by a layered FastAPI + PostgreSQL service: manage targets and proxies, choose HTTPX or Playwright browser mode with per-URL settings, stream live batch progress and throughput over Server-Sent Events, and inspect per-proxy breakdowns, execution history, and timezone-aware daily charts.",
+
+    caseStudy: {
+      context:
+        "Request Sender separates a reactive Next.js control plane from an async FastAPI execution engine backed by PostgreSQL and Alembic migrations, supporting both lightweight HTTPX requests and persistent Chromium browser contexts under configurable proxy strategies.",
+
+      workflow: [
+        "Register target URLs and HTTP/HTTPS/SOCKS proxies (with optional authentication) and run latency health checks",
+        "Persist per-URL execution settings, proxy assignments, rotation strategy (fixed, round-robin, or random), and browser automation parameters",
+        "Trigger a single or batched execution (up to 20,000 requests with bounded concurrency) from the dashboard",
+        "Stream real-time started, progress, and completed events over Server-Sent Events (SSE) with live throughput and cancellation via AbortController",
+        "Route each request through async HTTPX or a bounded Playwright persistent BrowserContext pool with LRU eviction",
+        "Persist execution outcomes in PostgreSQL and review summary metrics, per-proxy breakdowns, recent history, and timezone-aware daily analytics",
+      ],
+
+      highlights: [
+        "End-to-end Next.js 16 + FastAPI + PostgreSQL 16 full-stack architecture",
+        "Real-time SSE batch execution streaming with bounded asyncio sliding-window concurrency",
+        "Bounded Playwright persistent BrowserContext pool with target leases, LRU eviction, and disconnect recovery",
+        "Async HTTPX executor and proxy health checks with HTTP/HTTPS/SOCKS proxy auth support",
+        "Layered FastAPI backend (routers, schemas, services, repositories, executors) with Alembic migrations",
+        "Persistent per-URL settings, proxy rotation strategies, and timezone-aware daily analytics",
+      ],
+    },
 
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
+      "FastAPI",
+      "Python",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Alembic",
       "Playwright",
+      "HTTPX",
+      "SSE Streaming",
       "Tailwind CSS",
       "shadcn/ui",
-      "REST API",
+      "Docker",
     ],
 
     features: [
       "Target URL Management",
-      "Per-URL Execution Settings",
-      "HTTP / Browser / Random Modes",
-      "Playwright-based Browser Mode",
-      "Batch Execution with Concurrency",
-      "Proxy Management",
-      "Proxy Health Checks",
-      "Fixed / Round Robin / Random Strategies",
-      "Direct or Proxy Connection",
-      "Browser Automation Settings",
+      "Persistent Per-URL Execution Settings",
+      "HTTP / Browser / Random Execution Modes",
+      "Playwright Browser Mode (Scroll, Delays, Timeouts, Headless/Visible)",
+      "Real-Time SSE Batch Streaming (up to 20,000 requests)",
+      "Bounded Concurrency & AbortController Cancellation",
+      "HTTP / HTTPS / SOCKS Proxy Management",
+      "Proxy Health Checks (Status & Latency)",
+      "Fixed / Round Robin / Random Proxy Strategies",
+      "Direct or Proxy Connection Modes",
       "Execution Summary & Success Rate",
-      "Per-Proxy Execution Breakdown",
-      "Daily Analytics (Timezone-aware)",
-      "Execution History",
+      "Per-Proxy & Per-Mode Execution Breakdown",
+      "Daily Analytics (IANA Timezone-aware)",
+      "Execution History Log",
     ],
 
     architecture: [
-      "Next.js + TypeScript Dashboard",
-      "Dedicated Backend API (private repository)",
-      "Playwright-driven Browser Execution",
-      "REST /api/v1 Boundary",
-      "Typed API Client Layer",
-      "Live Data with no-store Fetching",
+      "Next.js 16 + React 19 + TypeScript Dashboard",
+      "FastAPI (Python 3.12+) REST & SSE API (/api/v1)",
+      "PostgreSQL 16 + SQLAlchemy + Alembic Migrations",
+      "Repository & Service Layered Backend",
+      "Server-Sent Events (SSE) Batch Streaming",
+      "Bounded Playwright Persistent BrowserContext Pool",
+      "Async HTTPX Client with SOCKS/HTTP Proxy Support",
+      "Docker Compose PostgreSQL Environment",
     ],
 
     engineeringDecisions: [
-      "Kept execution logic and scheduling on the backend; the dashboard only manages configuration and reads results",
-      "Ran browser-mode requests through Playwright, with per-run settings for visible browser, scrolling, delays, and navigation timeouts",
-      "Modeled execution settings per target URL instead of a global configuration",
-      "Made proxy strategies (fixed, round robin, random) backend decisions rather than client logic",
-      "Designed a typed API client so every endpoint and payload is checked at compile time",
-      "Made proxy health checks first-class: status code and latency per proxy",
-      "Kept daily analytics timezone-aware so reports match real days",
+      "Used a bounded sliding window of asyncio tasks with a semaphore instead of allocating up to 20,000 tasks upfront, streaming progress over SSE",
+      "Built a BrowserManager owning persistent Playwright contexts keyed by (target_url_id, proxy_id) with target leases, MAX_BROWSER_CONTEXTS LRU eviction, and driver-disconnect recovery",
+      "Structured the FastAPI backend into clean API, schema, service, repository, model, and executor layers with versioned Alembic migrations",
+      "Persisted per-URL execution configurations and proxy assignments in PostgreSQL so each target keeps its own mode, strategy, concurrency, and browser timings",
+      "Implemented timezone-aware daily analytics using Python ZoneInfo so daily rollups align with local calendar boundaries",
+      "Consumed SSE streams in the typed Next.js API client with ReadableStream + AbortSignal for live progress updates and clean cancellation",
+      "Supported HTTP, HTTPS, and SOCKS proxy authentication consistently across both HTTPX and Playwright executors",
     ],
 
     challenges: [
-      "Balancing batch size and concurrency without overwhelming targets or proxies",
-      "Making browser-mode settings (scroll, delays, timeouts) understandable in the UI",
-      "Presenting per-proxy and per-mode analytics in one coherent dashboard",
+      "Bounding memory and Chrome processes during high-count concurrent browser batches via target leases and LRU context eviction",
+      "Recovering cleanly when a Playwright driver or browser context disconnects mid-batch without poisoning subsequent runs",
+      "Streaming real-time per-request outcomes and aggregate throughput (req/s, average latency, success rate) over SSE with client-side cancellation",
+      "Coordinating persistent per-URL settings, proxy rotation strategies, and per-proxy/daily analytics across frontend and backend",
     ],
 
     screenshots: [],
@@ -876,6 +909,10 @@ export const projects: Project[] = [
       {
         label: "Frontend",
         url: "https://github.com/arayina/reqsender-frontend",
+      },
+      {
+        label: "Backend",
+        url: "https://github.com/arayina/reqsender-backend",
       },
     ],
 
