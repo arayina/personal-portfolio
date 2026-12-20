@@ -155,38 +155,45 @@ export default function Home() {
               className="absolute -inset-6 rounded-[2.5rem] bg-linear-to-br from-brand/20 via-violet-500/12 to-emerald-500/10 blur-3xl"
             />
 
-            <SpotlightCard className="p-2 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-border/70 px-3 pb-2 pt-1">
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+            <div className="relative">
+              <SpotlightCard className="p-2 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-border/70 px-3 pb-2 pt-1">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
+                  </div>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    arayina.workspace
+                  </span>
+                  <span className="h-2 w-2 rounded-full bg-emerald-500/80" aria-hidden="true" />
                 </div>
-                <span className="font-mono text-[11px] text-muted-foreground">
-                  arayina.workspace
-                </span>
-                <span className="h-2 w-2 rounded-full bg-emerald-500/80" aria-hidden="true" />
-              </div>
 
-              <div className="relative mt-2 overflow-hidden rounded-2xl border border-border/60 bg-muted">
-                <img
-                  src={profile.heroImage}
-                  alt={t("home.heroImageAlt")}
-                  width={1280}
-                  height={720}
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                  className="aspect-video h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent"
-                />
-              </div>
-            </SpotlightCard>
+                <div className="relative mt-2 overflow-hidden rounded-2xl border border-border/60 bg-muted">
+                  <img
+                    src={profile.heroImage}
+                    alt={t("home.heroImageAlt")}
+                    width={1280}
+                    height={720}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    className="aspect-video h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent"
+                  />
+                </div>
+              </SpotlightCard>
 
-            <div className="mt-4 flex flex-wrap gap-1.5 lg:justify-end">
+              <div className="absolute -bottom-3 -start-2 hidden items-center gap-2 rounded-2xl border border-border bg-card/95 px-4 py-2.5 text-xs shadow-xl backdrop-blur sm:flex">
+                <Sparkles className="h-4 w-4 text-violet-500 dark:text-violet-400" aria-hidden="true" />
+                <span className="font-mono font-medium text-foreground">React · Python · FastAPI · AI</span>
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-1.5 lg:justify-end">
               {coreTechStack.map((tech) => (
                 <Badge
                   key={tech}
@@ -196,11 +203,6 @@ export default function Home() {
                   {tech}
                 </Badge>
               ))}
-            </div>
-
-            <div className="absolute -bottom-3 -start-2 hidden items-center gap-2 rounded-2xl border border-border bg-card/95 px-4 py-2.5 text-xs shadow-xl backdrop-blur sm:flex">
-              <Sparkles className="h-4 w-4 text-violet-500 dark:text-violet-400" aria-hidden="true" />
-              <span className="font-mono font-medium text-foreground">React · NestJS · FastAPI</span>
             </div>
           </motion.div>
         </div>
