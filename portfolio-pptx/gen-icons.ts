@@ -43,6 +43,7 @@ const COLORS: Record<string, string> = {
   neco: "#2E7CD6",
   pomodoro: "#C2452F",
   ketabdaneh: "#0F8A6B",
+  ketabdanehform: "#B45309",
   aichat: "#5B4BD5",
   reqsender: "#0E8CA8",
   portfolio: "#1D4ED8",

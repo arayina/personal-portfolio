@@ -1,6 +1,6 @@
 /**
  * Mahdi Mousavi — Project Portfolio decks (classic corporate with per-project themes).
- * 5 per-project decks (12 slides) + 1 combined deck. EN.
+ * 6 per-project decks (12 slides) + 1 combined deck. EN.
  * Theming · icons · browser mockups · data from src/data/projects.ts.
  * Animations (transitions + staggered build-in) are injected afterwards by post_process.py.
  */
@@ -24,6 +24,7 @@ const THEMES: Record<string, Theme> = {
   neco: { dark: "24344D", ghost: "3A4E6E", darkBody: "C9D6E6", darkMuted: "92A6BF", primary: "2E7CD6", accentLight: "9CC3EF", tint: "EFF4FA", hair: "DCE5EF", icon: "neco" },
   pomodoro: { dark: "56262F", ghost: "7A404C", darkBody: "EAD3D0", darkMuted: "C7A09C", primary: "C2452F", accentLight: "F2A48F", tint: "FBF1EE", hair: "EAD9D4", icon: "pomodoro" },
   ketabdaneh: { dark: "1E3A33", ghost: "34615A", darkBody: "C9E2D9", darkMuted: "8FB3A7", primary: "0F8A6B", accentLight: "8FD6C0", tint: "EEF6F2", hair: "D7E7DF", icon: "ketabdaneh" },
+  "ketabdaneh-form": { dark: "3E2712", ghost: "614023", darkBody: "F0DEC9", darkMuted: "C7A887", primary: "B45309", accentLight: "F6BE78", tint: "FBF4EC", hair: "EADACA", icon: "ketabdanehform" },
   "ai-chat": { dark: "2A2350", ghost: "4A3F7A", darkBody: "D4CFEE", darkMuted: "A79ED2", primary: "5B4BD5", accentLight: "B3A8F5", tint: "F1EFFB", hair: "E0DCF2", icon: "aichat" },
   reqsender: { dark: "123844", ghost: "27596B", darkBody: "C7E1EA", darkMuted: "8FB6C4", primary: "0E8CA8", accentLight: "8CD3E5", tint: "EDF6F9", hair: "D8E8EE", icon: "reqsender" },
   portfolio: { dark: "1E3A5F", ghost: "2E4E7E", darkBody: "C6D3E4", darkMuted: "8FA5C2", primary: "1D4ED8", accentLight: "8FB3F5", tint: "F1F5FA", hair: "D8E1EA", icon: "portfolio" },
@@ -95,7 +96,7 @@ function coverSlide(p: pptxgen, T: Theme, pr: Project, index: number) {
   const shot = pr.screenshots[0];
   const domains: Record<string, string> = {
     neco: "app.neco-corp.local/dashboard", pomodoro: "focus.workspace.app", ketabdaneh: "ops.ketabdaneh.local",
-    "ai-chat": "chat.studio.app", reqsender: "sender.console.local",
+    "ketabdaneh-form": "ketabdaneh.desktop.local", "ai-chat": "chat.studio.app", reqsender: "sender.console.local",
   };
   if (shot) {
     mockup(s, T, `${PUB}${shot.src}`, 8.35, 1.85, 4.5, 2.53 + 0.36, domains[pr.slug] ?? "app.local");
@@ -166,6 +167,7 @@ const VERDICT: Record<string, string> = {
   neco: "Result: the platform moved from Vue to React without stopping the business — and is still evolving in production today.",
   pomodoro: "Result: a complete, tested full-stack product — from OAuth sign-in to a refresh-proof focus timer.",
   ketabdaneh: "Result: a production system running for a real organization, with a hardened edge and daily operations.",
+  "ketabdaneh-form": "Result: staff keep working offline without losing records, while Google Sheets sync stays safe, idempotent, and conflict-aware.",
   "ai-chat": "Result: a streaming chat that stays under the user's control — stop, edit, regenerate without breaking state.",
   reqsender: "Result: a Windows desktop tool rebuilt into a data-driven web platform with live execution analytics.",
 };
@@ -318,6 +320,14 @@ const TRIM: Record<string, string[]> = {
     "Made Caddy the only public-facing service; database, Redis, and metrics stay internal",
     "Added backup/restore tooling with restore rehearsal and fail-closed production configuration",
   ],
+  "ketabdaneh-form": [
+    "Kept local CRUD strictly independent from connectivity so failed syncs never block or lose data",
+    "Stored phone numbers as strings across Zod, IndexedDB, backend payloads, and RTL Excel exports",
+    "Separated remote-presence snapshots from contact records in Dexie v3 for reliable conflict detection",
+    "Used stable record IDs with idempotent Sheet writes and user-confirmed conflict resolution",
+    "Mediated Google OAuth 2.0 and Sheets writes exclusively inside the bundled FastAPI sidecar",
+    "Managed sidecar lifecycle in Rust: port 8000 cleanup, process-tree shutdown, and /health polling",
+  ],
   "ai-chat": [
     "Kept the OpenRouter API key on the server through a Next.js route handler",
     "Streamed responses with the Vercel AI SDK streamText API",
@@ -352,6 +362,11 @@ const TAKEAWAYS: Record<string, string[]> = {
     "A modular monolith with backend-owned business rules, RBAC, and background notification delivery.",
     "Operational maturity: hardened edge, health checks, metrics, backup/restore, and CI automation.",
   ],
+  "ketabdaneh-form": [
+    "True offline-first engineering: local IndexedDB persistence, durable sync queue, coalescing, and explicit conflict resolution.",
+    "Desktop packaging done cleanly: Tauri 2 (NSIS/MSI) spawning a PyInstaller FastAPI sidecar with full lifecycle management.",
+    "Security and data safety: zero secrets in the frontend, string-preserved phone numbers, and offline RTL Excel export.",
+  ],
   "ai-chat": [
     "A polished streaming chat UX with full control over generation: stop, edit, regenerate.",
     "Correct architecture: credentials stay server-side, state stays in a persisted Zustand store.",
@@ -368,6 +383,7 @@ const LINKS: Record<string, string[]> = {
   neco: ["Private enterprise platform — no public repository"],
   pomodoro: ["github.com/arayina/pomodoro-next-app", "github.com/arayina/pomodoro-nest"],
   ketabdaneh: ["Private production system for a real organization"],
+  "ketabdaneh-form": ["Private repository — web & Windows desktop (MSI / NSIS)"],
   "ai-chat": ["github.com/arayina/Free-AI-Chatbot"],
   reqsender: ["github.com/arayina/reqsender-frontend", "Backend: private repository"],
 };
@@ -409,6 +425,15 @@ const ARCH: Record<string, { tiers: { title: string; items: string[] }[]; note?:
       { title: "Data & Async", items: ["PostgreSQL + SQLAlchemy + Alembic", "Redis + ARQ worker with bounded retries"] },
     ],
     note: { title: "Operations", text: "Internal-only metrics, backup/restore tooling, and CI checks for build and security." },
+  },
+  "ketabdaneh-form": {
+    tiers: [
+      { title: "Desktop / Web UI", items: ["React 19 + TypeScript + Vite 8", "Mantine RTL + Vazirmatn", "React Hook Form + Zod"] },
+      { title: "Offline Layer", items: ["Dexie v3 / IndexedDB", "Sync queue + coalescing", "Remote-presence snapshots", "TanStack Query offline mode"] },
+      { title: "Tauri 2 & Sidecar", items: ["Rust shell (tauri-plugin-shell)", "PyInstaller FastAPI binary", "AppData + port 8000 cleanup", "/health cold-start polling"] },
+      { title: "Cloud & Export", items: ["Google OAuth 2.0 (lock + timeout)", "Google Sheets API (stable IDs)", "Offline RTL .xlsx export"] },
+    ],
+    note: { title: "Data Safety", text: "No Google secrets in the frontend; phone numbers stay strings end-to-end." },
   },
   "ai-chat": {
     tiers: [
@@ -569,22 +594,58 @@ function reqSpecial(p: pptxgen, T: Theme, pr: Project, n: number) {
   footer(s, T, pr.title, n);
 }
 
+function ketabFormSpecial(p: pptxgen, T: Theme, pr: Project, n: number) {
+  const s = p.addSlide();
+  s.background = { color: C.bg };
+  header(s, T, "Signature engineering", "Offline-First & Sidecar Lifecycle");
+  const states: [string, string, string][] = [
+    ["Local First", "CRUD writes directly to Dexie v3 (IndexedDB) — works with zero internet", "database"],
+    ["Sync Queue", "Coalesces superseded changes; manual or optional automatic sync with retry", "refresh"],
+    ["Conflict Check", "Remote-presence snapshots flag deleted Sheet rows for explicit resolution", "shield"],
+  ];
+  states.forEach(([t, d, ic], i) => {
+    const x = M + i * 4.28;
+    s.addShape("roundRect", { x, y: 2.0, w: 3.9, h: 1.78, rectRadius: 0.08, fill: { color: i === 1 ? T.dark : T.tint }, line: { color: T.hair, width: 0.75 }, shadow: cardShadow() });
+    icon(s, T, ic as never, i === 1 ? "white" : "primary", x + 0.25, 2.25, 0.36);
+    s.addText(t, { x: x + 0.76, y: 2.23, w: 3.0, h: 0.42, fontSize: 15, fontFace: F, bold: true, color: i === 1 ? "FFFFFF" : T.dark, valign: "middle", margin: 0 });
+    s.addText(d, { x: x + 0.25, y: 2.8, w: 3.4, h: 0.85, fontSize: 12.5, fontFace: F, color: i === 1 ? T.darkBody : C.muted, valign: "top", margin: 0 });
+    if (i < 2) s.addShape("triangle", { x: x + 4.0, y: 2.78, w: 0.2, h: 0.26, fill: { color: T.primary }, rotate: 90 });
+  });
+  const cards: [string, string, string][] = [
+    ["Bundled FastAPI Sidecar", "PyInstaller binary spawned by Rust via tauri-plugin-shell with OS AppData paths.", "server"],
+    ["Clean Windows Lifecycle", "Cleans stale port 8000 processes on boot; kills full process tree (taskkill /T /F) on exit.", "zap"],
+    ["Safe Cold Start & OAuth", "/health polling retries early calls; OAuth uses a lock, 180s timeout, and offline-safe status.", "lock"],
+  ];
+  cards.forEach(([t, d, ic], i) => {
+    const x = M + i * 4.28;
+    s.addShape("roundRect", { x, y: 4.3, w: 3.9, h: 1.9, rectRadius: 0.08, fill: { color: "FFFFFF" }, line: { color: T.hair, width: 1 }, shadow: cardShadow() });
+    icon(s, T, ic as never, "primary", x + 0.25, 4.52, 0.32);
+    s.addText(t, { x: x + 0.72, y: 4.5, w: 3.0, h: 0.35, fontSize: 14.5, fontFace: F, bold: true, color: T.dark, valign: "middle", margin: 0 });
+    s.addText(d, { x: x + 0.25, y: 4.98, w: 3.4, h: 1.05, fontSize: 12.5, fontFace: F, color: C.muted, valign: "top", margin: 0 });
+  });
+  s.addText("Statuses tracked per record: Synced · Local Only · Pending · Conflict · Error — plus offline RTL Excel (.xlsx) export.",
+    { x: M, y: 6.46, w: 12.3, h: 0.4, fontSize: 13.5, fontFace: F, italic: true, color: T.primary, margin: 0 });
+  footer(s, T, pr.title, n);
+}
+
 const SPECIAL: Record<string, (p: pptxgen, T: Theme, pr: Project, n: number) => void> = {
   neco: necoSpecial,
   pomodoro: pomodoroSpecial,
   ketabdaneh: ketabSpecial,
+  "ketabdaneh-form": ketabFormSpecial,
   "ai-chat": aichatSpecial,
   reqsender: reqSpecial,
 };
 
 // ---------- deck assembly ----------
-const RESUME_PROJECTS = ["neco", "pomodoro", "ketabdaneh", "ai-chat", "reqsender"];
+const RESUME_PROJECTS = ["neco", "pomodoro", "ketabdaneh", "ai-chat", "reqsender", "ketabdaneh-form"];
 const FILENAMES: Record<string, string> = {
   neco: "01-Neco-Management-Platform.pptx",
   pomodoro: "02-Pomodoro-Focus-Workspace.pptx",
   ketabdaneh: "03-Ketabdaneh-Branch-Operations.pptx",
   "ai-chat": "04-AI-Chat-Streaming-LLM.pptx",
   reqsender: "05-Request-Sender-Automation.pptx",
+  "ketabdaneh-form": "06-Ketabdaneh-Contact-App.pptx",
 };
 const OUT = "../portfolio-presentations";
 
@@ -624,16 +685,46 @@ function buildProject(p: pptxgen, pr: Project, index: number, startNo: number, c
     shotsBigSlide(p, T, pr, n++, pick.big, shotNotes[pr.slug] ?? []);
     shotsPairSlide(p, T, pr, n++, pick.pair[0], pick.pair[1]);
   } else {
+    const placeholders: Record<string, {
+      title1: string; domain1: string; label1: string; sideTitle: string; sideText: string;
+      title2: string; domain2a: string; label2a: string; domain2b: string; label2b: string;
+    }> = {
+      "ketabdaneh-form": {
+        title1: "Contacts List & Offline Sync",
+        domain1: "ketabdaneh.desktop.local/contacts",
+        label1: "RTL contacts table: search, selection, sync status badges, Excel export",
+        sideTitle: "What the workspace shows",
+        sideText: "Sticky-header Mantine RTL table, per-record sync badges (Synced, Local Only, Pending, Conflict, Error), and offline Excel (.xlsx) export.",
+        title2: "Sync Queue & Google Settings",
+        domain2a: "ketabdaneh.desktop.local/sync",
+        label2a: "Sync queue, coalesced ops & conflict resolution",
+        domain2b: "ketabdaneh.desktop.local/settings",
+        label2b: "Google OAuth connection & backend health check",
+      },
+      reqsender: {
+        title1: "Execution Dashboard",
+        domain1: "sender.console.local",
+        label1: "Dashboard: URL list, proxy status, execution analytics",
+        sideTitle: "What the dashboard shows",
+        sideText: "Target URL workspace, proxy health at a glance, and live execution analytics in one screen.",
+        title2: "Proxy Management & Analytics",
+        domain2a: "sender.console.local/proxies",
+        label2a: "Proxy list with health checks",
+        domain2b: "sender.console.local/analytics",
+        label2b: "Daily execution analytics",
+      },
+    };
+    const ph = placeholders[pr.slug] ?? placeholders.reqsender;
     const s1 = p.addSlide(); s1.background = { color: C.bg };
-    header(s1, T, "The product in action", "Execution Dashboard");
-    mockup(s1, T, null, M, 2.0, 8.2, 4.61 + 0.36, "sender.console.local", "Dashboard: URL list, proxy status, execution analytics");
-    s1.addText("What the dashboard shows", { x: 9.1, y: 2.0, w: 3.75, h: 0.4, fontSize: 16, fontFace: F, bold: true, color: C.text, margin: 0 });
-    s1.addText("Target URL workspace, proxy health at a glance, and live execution analytics in one screen.", { x: 9.1, y: 2.45, w: 3.75, h: 1.4, fontSize: 13, fontFace: F, color: C.muted, valign: "top", margin: 0 });
+    header(s1, T, "The product in action", ph.title1);
+    mockup(s1, T, null, M, 2.0, 8.2, 4.61 + 0.36, ph.domain1, ph.label1);
+    s1.addText(ph.sideTitle, { x: 9.1, y: 2.0, w: 3.75, h: 0.4, fontSize: 16, fontFace: F, bold: true, color: C.text, margin: 0 });
+    s1.addText(ph.sideText, { x: 9.1, y: 2.45, w: 3.75, h: 1.6, fontSize: 13, fontFace: F, color: C.muted, valign: "top", margin: 0 });
     footer(s1, T, pr.title, n++);
     const s2 = p.addSlide(); s2.background = { color: C.bg };
-    header(s2, T, "The product in action", "Proxy Management & Analytics");
-    mockup(s2, T, null, M, 2.0, 6.0, 3.38 + 0.36, "sender.console.local/proxies", "Proxy list with health checks");
-    mockup(s2, T, null, M + 6.42, 2.0, 6.0, 3.38 + 0.36, "sender.console.local/analytics", "Daily execution analytics");
+    header(s2, T, "The product in action", ph.title2);
+    mockup(s2, T, null, M, 2.0, 6.0, 3.38 + 0.36, ph.domain2a, ph.label2a);
+    mockup(s2, T, null, M + 6.42, 2.0, 6.0, 3.38 + 0.36, ph.domain2b, ph.label2b);
     s2.addText("Send me these captures and they drop straight into this layout.", { x: M, y: 5.9, w: 12.3, h: 0.4, fontSize: 13, fontFace: F, italic: true, color: C.muted, margin: 0 });
     footer(s2, T, pr.title, n++);
   }
@@ -662,7 +753,7 @@ async function main() {
   cover.background = { color: PT.dark };
   cover.addText("MAHDI MOUSAVI  ·  SENIOR SOFTWARE ENGINEER", { x: M, y: 2.3, w: 11, h: 0.4, fontSize: 14, fontFace: F, bold: true, color: PT.accentLight, charSpacing: 3, margin: 0 });
   cover.addText("Project Portfolio", { x: M, y: 2.75, w: 11.5, h: 1.3, fontSize: 54, fontFace: F, bold: true, color: "FFFFFF", margin: 0 });
-  cover.addText("Five products from idea to production — frontend engineering, full-stack systems, and AI-powered applications.", { x: M, y: 4.15, w: 10.5, h: 0.8, fontSize: 18, fontFace: F, color: PT.darkBody, margin: 0 });
+  cover.addText("Six products from idea to production — frontend engineering, full-stack systems, offline-first desktop, and AI-powered applications.", { x: M, y: 4.15, w: 10.5, h: 0.8, fontSize: 18, fontFace: F, color: PT.darkBody, margin: 0 });
   cover.addText("Full-Stack Development · AI-Powered Applications", { x: M, y: 5.1, w: 10, h: 0.35, fontSize: 13, fontFace: F, color: PT.darkMuted, margin: 0 });
   cover.addText("github.com/arayina   ·   intro.aromerald.ir   ·   MahdiMousavi40@gmail.com", { x: M, y: 6.6, w: 11, h: 0.35, fontSize: 13, fontFace: F, color: PT.darkMuted, margin: 0 });
 
@@ -674,11 +765,11 @@ async function main() {
   about.addText("I design and ship products end-to-end: React and Next.js interfaces, Node.js and FastAPI services, PostgreSQL data layers, and deployments that hold up in production. Current focus: LLM integrations, RAG, and streaming AI experiences that feel fast and reliable.", { x: M, y: 3.4, w: 7.3, h: 1.9, fontSize: 15, fontFace: F, color: C.text, valign: "top", margin: 0 });
   about.addText("In this portfolio", { x: M, y: 4.95, w: 7, h: 0.35, fontSize: 12, fontFace: F, bold: true, color: PT.primary, charSpacing: 2, margin: 0 });
   about.addText(list.map((pr, i) => ({ text: `${String(i + 1).padStart(2, "0")}  ${pr.title}`, options: { breakLine: i < list.length - 1 } })), {
-    x: M, y: 5.32, w: 7.3, h: 1.6, fontSize: 13.5, fontFace: F, color: C.muted, paraSpaceAfter: 3, valign: "top", margin: 0,
+    x: M, y: 5.24, w: 7.3, h: 1.7, fontSize: 12.5, fontFace: F, color: C.muted, paraSpaceAfter: 2, valign: "top", margin: 0,
   });
   const skills: [string, string][] = [
     ["AI ENGINEERING", "LLM APIs · RAG · Embeddings · Vector Search · Streaming UX"],
-    ["FRONTEND", "React · Next.js · Vue.js · TypeScript · Tailwind CSS · AG Grid"],
+    ["FRONTEND", "React · Next.js · Vue.js · Tauri · TypeScript · Tailwind CSS · AG Grid"],
     ["BACKEND", "Node.js · NestJS · FastAPI (Python) · REST · Socket.IO"],
     ["DATA & SYSTEM DESIGN", "PostgreSQL · SQLAlchemy · TypeORM · Modular Architecture · SOLID"],
     ["DEVOPS & TOOLS", "Docker · Linux · Nginx · IIS · GitHub Actions · Playwright"],
