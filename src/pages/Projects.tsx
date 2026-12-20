@@ -23,6 +23,7 @@ function matchesFilter(project: Project, filter: FilterKey): boolean {
     return (
       project.slug === "pomodoro" ||
       project.slug === "ketabdaneh" ||
+      project.slug === "ketabdaneh-form" ||
       project.slug === "reqsender"
     );
   }

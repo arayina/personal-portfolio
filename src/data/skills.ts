@@ -15,6 +15,7 @@ export const skillGroups: readonly SkillGroup[] = [
       "Next.js",
       "Vue.js",
       "Vite",
+      "Tauri",
       "TypeScript",
       "JavaScript",
       "Tailwind CSS",

@@ -228,6 +228,7 @@ const en = {
       eyebrow: "Product Workflow",
       default: { title: "From planning to execution", description: "The Client application connects planning, execution, forms, tasks, and workflow-driven business processes into a single operational flow." },
       ketabdaneh: { title: "From events to operational visibility", description: "The system connects events, people, responsibilities, assignments, and scheduling into a single operational flow." },
+      ketabdanehForm: { title: "From offline capture to reliable sync", description: "Every contact change saves locally first, queues safely with coalescing, exports to RTL Excel offline, and synchronizes to Google Sheets with conflict awareness." },
     },
     formArchitecture: {
       eyebrow: "Dynamic Form Architecture",
@@ -285,6 +286,28 @@ const en = {
           title: "Operational Readiness",
           description:
             "Liveness, readiness, metrics, deployment verification, and backup/restore tooling support safer operations.",
+        },
+      },
+      ketabdanehForm: {
+        description:
+          "An offline-first desktop and web architecture pairing a React 19 + Tauri 2 shell and Dexie/IndexedDB store with a bundled local FastAPI sidecar that handles Google OAuth 2.0 and idempotent Google Sheets synchronization.",
+        frontend: "React 19 + Tauri 2 UI",
+        backend: "Bundled FastAPI Sidecar",
+        storage: "Local DB & Google Sheets",
+        offlineFirst: {
+          title: "Offline-First Storage",
+          description:
+            "Local CRUD commits directly to IndexedDB (Dexie v3) with a durable sync queue and operation coalescing.",
+        },
+        conflictResolution: {
+          title: "Conflict Resolution",
+          description:
+            "Separate remote-presence snapshots detect deleted Sheet rows and require explicit user confirmation to resolve.",
+        },
+        sidecarLifecycle: {
+          title: "Sidecar Lifecycle",
+          description:
+            "Rust cleans stale port 8000 processes, kills the process tree on exit, and waits on /health during cold starts.",
         },
       },
       reqsender: {
@@ -367,6 +390,7 @@ const en = {
   experience: {
     periods: {
       neco: "2020 – Present",
+      ketabdaneh: "2026 – Present",
       risloo: "2023 – 2024",
       orchid: "2019 – 2020",
       majazeh: "2018 – 2019",
@@ -378,6 +402,7 @@ const en = {
       "A timeline of my professional work across frontend engineering, backend development, web development, and software engineering.",
     roles: {
       neco: "Frontend Developer",
+      ketabdaneh: "Full-Stack & Desktop Developer",
       risloo: "Backend / Database Developer",
       orchid: "Frontend Developer",
       majazeh: "Web Designer / JavaScript Developer",
@@ -389,6 +414,12 @@ const en = {
         "2": "Build user interfaces and implement new features.",
         "3": "Collaborate on technical analysis, development, and troubleshooting.",
         "4": "Participate in technical meetings, planning, and knowledge sharing.",
+      },
+      ketabdaneh: {
+        "1": "Built an offline-first Persian RTL contact-registration app for web and Windows desktop using React 19, TypeScript, Tauri 2, and Dexie (IndexedDB).",
+        "2": "Engineered a durable sync queue with operation coalescing, optional automatic sync, remote-presence snapshots, and explicit conflict resolution.",
+        "3": "Integrated Google OAuth 2.0 and idempotent Google Sheets sync through a PyInstaller-packaged FastAPI sidecar managed by Rust.",
+        "4": "Delivered Windows NSIS/MSI installers with custom branding, offline RTL Excel (.xlsx) export preserving leading zeroes, and cold-start health polling.",
       },
       risloo: {
         "1": "Develop backend services using Node.js.",

@@ -15,6 +15,18 @@ export const experiences: ExperienceItem[] = [
     highlightKeys: ["neco.1", "neco.2", "neco.3", "neco.4"],
   },
   {
+    id: "ketabdaneh",
+    company: "Ketabdaneh",
+    period: "2026 – Present",
+    roleKey: "ketabdaneh",
+    highlightKeys: [
+      "ketabdaneh.1",
+      "ketabdaneh.2",
+      "ketabdaneh.3",
+      "ketabdaneh.4",
+    ],
+  },
+  {
     id: "risloo",
     company: "Risloo",
     period: "2023 – 2024",

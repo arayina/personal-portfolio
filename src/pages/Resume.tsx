@@ -19,7 +19,14 @@ export default function Resume() {
 
   const selectedProjects = projects
     .filter((project) =>
-      ["neco", "pomodoro", "ketabdaneh", "ai-chat", "reqsender"].includes(project.slug),
+      [
+        "neco",
+        "pomodoro",
+        "ketabdaneh",
+        "ketabdaneh-form",
+        "ai-chat",
+        "reqsender",
+      ].includes(project.slug),
     )
     .map((project) => getLocalizedProject(project, language));
 

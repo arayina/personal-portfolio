@@ -19,7 +19,9 @@ export default function ProjectWorkflow({ project }: ProjectWorkflowProps) {
   const copyPrefix =
     project.slug === "ketabdaneh"
       ? "projectDetails.workflow.ketabdaneh"
-      : "projectDetails.workflow.default";
+      : project.slug === "ketabdaneh-form"
+        ? "projectDetails.workflow.ketabdanehForm"
+        : "projectDetails.workflow.default";
 
   return (
     <section>

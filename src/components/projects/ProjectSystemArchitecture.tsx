@@ -29,6 +29,10 @@ export default function ProjectSystemArchitecture({
     return <KetabdanehArchitecture t={t} />;
   }
 
+  if (project.slug === "ketabdaneh-form") {
+    return <KetabdanehFormArchitecture t={t} />;
+  }
+
   if (project.slug === "reqsender") {
     return <ReqSenderArchitecture t={t} />;
   }
@@ -137,6 +141,62 @@ function KetabdanehArchitecture({ t }: { t: Translate }) {
           ),
           description: t(
             "projectDetails.systemArchitecture.ketabdaneh.operationalReadiness.description",
+          ),
+        },
+      ]}
+    />
+  );
+}
+
+function KetabdanehFormArchitecture({ t }: { t: Translate }) {
+  return (
+    <ArchitectureSection
+      eyebrow={t("projectDetails.systemArchitecture.eyebrow")}
+      title="React / Tauri 2 → FastAPI Sidecar → Google Sheets"
+      description={t("projectDetails.systemArchitecture.ketabdanehForm.description")}
+      nodes={[
+        {
+          icon: Globe,
+          title: t("projectDetails.systemArchitecture.ketabdanehForm.frontend"),
+          items: ["React 19", "Tauri 2 (Rust)", "Dexie / IndexedDB", "TanStack Query", "Mantine RTL"],
+        },
+        {
+          icon: Server,
+          title: t("projectDetails.systemArchitecture.ketabdanehForm.backend"),
+          items: ["FastAPI Sidecar", "PyInstaller", "Google OAuth 2.0", "CORS Allowlist", "Health Polling"],
+        },
+        {
+          icon: Database,
+          title: t("projectDetails.systemArchitecture.ketabdanehForm.storage"),
+          items: ["Google Sheets API", "Stable Record IDs", "Presence Snapshots", "Sync Queue", "RTL .xlsx Export"],
+        },
+      ]}
+      features={[
+        {
+          icon: Database,
+          title: t(
+            "projectDetails.systemArchitecture.ketabdanehForm.offlineFirst.title",
+          ),
+          description: t(
+            "projectDetails.systemArchitecture.ketabdanehForm.offlineFirst.description",
+          ),
+        },
+        {
+          icon: LockKeyhole,
+          title: t(
+            "projectDetails.systemArchitecture.ketabdanehForm.conflictResolution.title",
+          ),
+          description: t(
+            "projectDetails.systemArchitecture.ketabdanehForm.conflictResolution.description",
+          ),
+        },
+        {
+          icon: Activity,
+          title: t(
+            "projectDetails.systemArchitecture.ketabdanehForm.sidecarLifecycle.title",
+          ),
+          description: t(
+            "projectDetails.systemArchitecture.ketabdanehForm.sidecarLifecycle.description",
           ),
         },
       ]}

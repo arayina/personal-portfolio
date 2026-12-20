@@ -32,7 +32,7 @@ export default function Experience() {
 
           <div className="space-y-5">
             {experiences.map((experience, index) => {
-              const isCurrent = index === 0;
+              const isCurrent = experience.period.includes("Present");
 
               return (
                 <Reveal

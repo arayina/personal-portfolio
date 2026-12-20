@@ -634,6 +634,126 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "ketabdaneh-form",
+    title: "Ketabdaneh Contact App",
+    category: "Full-Stack / Desktop (Offline-First)",
+    tagline:
+      "Offline-first Persian RTL contact registration app for web and Windows desktop with Google Sheets sync",
+
+    description:
+      "An offline-first contact registration and management application built for Ketabdaneh as both a web app and a packaged Windows desktop app (Tauri 2). Staff can create, edit, search, export, and manage contacts reliably without internet, then synchronize queued records to Google Sheets through a bundled FastAPI sidecar secured with Google OAuth 2.0.",
+
+    role:
+      "Designed and built the entire application end-to-end: the React 19 + Tauri 2 desktop and web frontend, the offline-first IndexedDB sync engine, the PyInstaller-packaged FastAPI backend sidecar, Google OAuth 2.0 / Sheets integration, and Windows NSIS/MSI installer packaging.",
+
+    scope:
+      "Full contact CRUD with search and filtering, Dexie-backed offline storage and sync queue, remote-presence conflict detection and explicit resolution, RTL Excel (.xlsx) export preserving string phone numbers, Google account connection settings, and automated desktop sidecar lifecycle management.",
+
+    problem:
+      "Staff needed a reliable Persian RTL tool to capture and manage contacts on Windows machines even with intermittent or no internet connectivity — without losing local entries, corrupting leading zeroes in phone numbers, or embedding shared Google credentials inside the desktop executable.",
+
+    solution:
+      "An offline-first React 19 + TypeScript + Mantine frontend packaged with Tauri 2 that persists contacts, a durable sync queue, and remote-presence snapshots in IndexedDB (Dexie), paired with a bundled local FastAPI sidecar that mediates Google OAuth 2.0 and idempotent Google Sheets synchronization.",
+
+    caseStudy: {
+      context:
+        "Ketabdaneh Contact App separates local-first business state from remote synchronization metadata so staff can keep working offline while every queued create, update, or delete syncs safely once connectivity returns.",
+
+      workflow: [
+        "Register, edit, search, or delete contacts in the Persian RTL interface with Zod + React Hook Form validation",
+        "Persist contact records immediately in IndexedDB (Dexie) as strings to preserve leading zeroes, independently of network status",
+        "Enqueue mutations into a local sync queue that coalesces superseded operations and supports manual or optional automatic sync",
+        "Export selected or filtered contacts offline to an RTL Excel (.xlsx) worksheet with text-formatted phone numbers",
+        "Connect a Google account via OAuth 2.0 handled inside the bundled local FastAPI sidecar (with offline-safe status checks)",
+        "Synchronize records to Google Sheets using stable IDs, detecting remote deletions via presence snapshots and guiding explicit conflict resolution",
+      ],
+
+      highlights: [
+        "Web + Windows desktop targets via Tauri 2 (NSIS & MSI installers) with custom Ketabdaneh branding",
+        "Offline-first IndexedDB (Dexie v3) separating business records, sync queue, and remote-presence metadata",
+        "Manual & optional automatic sync engine with operation coalescing, queue rebuild, retry, and conflict resolution",
+        "PyInstaller-bundled FastAPI sidecar managed by Tauri (AppData dir, port cleanup, process-tree shutdown, /health cold-start polling)",
+        "Hardened Google OAuth 2.0 flow with concurrency lock, timeout handling, and zero credentials in the frontend bundle",
+        "Offline-first RTL Excel (.xlsx) export keeping phone numbers as strings, plus locally bundled Vazirmatn font",
+      ],
+    },
+
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite 8",
+      "Tauri 2",
+      "Rust",
+      "FastAPI",
+      "Python",
+      "Dexie / IndexedDB",
+      "TanStack Query",
+      "Mantine",
+      "React Hook Form",
+      "Zod",
+      "Tailwind CSS",
+      "Google Sheets API",
+      "OAuth 2.0",
+      "PyInstaller",
+    ],
+
+    features: [
+      "Create, View, Edit & Delete Contacts (with Confirmation)",
+      "Search, Filter & Multi-Row Selection",
+      "Offline-First Persistence (IndexedDB / Dexie v3)",
+      "Local Sync Queue with Coalescing & Rebuild",
+      "Manual & Optional Automatic Synchronization",
+      "Per-Record Sync Status (Synced / Local Only / Pending / Conflict / Error)",
+      "Explicit Conflict Resolution (Resend Local or Accept Remote Deletion)",
+      "Offline-First RTL Excel (.xlsx) Export",
+      "String-Preserved Phone Validation (Leading Zeroes Kept)",
+      "Google OAuth 2.0 Account Connection & Status",
+      "Bundled FastAPI Desktop Sidecar (PyInstaller)",
+      "Cold-Start /health Polling & Automatic Retry",
+      "RTL Persian UI with Locally Bundled Vazirmatn Font",
+      "Mantine Toast Notifications for Sync Operations",
+      "Windows Desktop Packaging (MSI & NSIS Installers)",
+    ],
+
+    architecture: [
+      "React 19 + TypeScript + Vite 8 (React Compiler)",
+      "Tauri 2 Desktop Shell (Rust + tauri-plugin-shell)",
+      "Dexie v3 / IndexedDB (Contacts, Sync Queue, Remote-Presence Tables)",
+      "TanStack Query Offline-Enabled Reads & Mutations",
+      "Bundled FastAPI Sidecar Packaged via PyInstaller",
+      "Google OAuth 2.0 & Google Sheets API Backend Layer",
+      "Explicit CORS Allowlist for Tauri Desktop Origins",
+      "OS AppData Storage & Release Logging (tauri-plugin-log)",
+    ],
+
+    engineeringDecisions: [
+      "Kept local CRUD strictly independent from remote connectivity so failed syncs never block or lose user data",
+      "Stored phone numbers as strings across Zod schemas, IndexedDB, backend payloads, and Excel exports to preserve leading zeroes",
+      "Separated remote-presence snapshots from contact data in Dexie v3 so failed checks never overwrite confirmed sync state",
+      "Used stable record IDs with idempotent Sheet writes and explicit user-confirmed conflict resolution (resend local vs. accept remote deletion)",
+      "Mediated Google OAuth 2.0 and Sheets writes exclusively through the FastAPI sidecar instead of embedding secrets in frontend code",
+      "Managed sidecar lifecycle in Rust (cleanup stale port 8000 processes on startup, terminate full process tree with taskkill /T /F on exit)",
+      "Added /health cold-start polling with retry in the API client so early requests wait cleanly for the PyInstaller backend to boot",
+      "Hardened Google OAuth with a concurrency lock, 180s local-server timeout, and offline-safe /api/google/status handling",
+    ],
+
+    challenges: [
+      "Keeping local mutations fast and consistent while coalescing superseded queued operations during offline-to-online transitions",
+      "Detecting remote row deletions in Google Sheets reliably without corrupting local state on transient network failures",
+      "Preventing orphaned PyInstaller backend processes on Windows crashes or exits and avoiding cold-start race conditions",
+      "Aligning Tauri custom desktop origins, CORS rules, icon embedding (cargo:rerun-if-changed), and locally bundled Persian typography",
+    ],
+
+    screenshots: [],
+    gifs: [],
+
+    github: undefined,
+    liveDemo: undefined,
+
+    status: "active",
+    featured: false,
+  },
+  {
     slug: "ai-chat",
     title: "AI Chat",
     category: "AI / LLM",
