@@ -1,13 +1,7 @@
-<<<<<<< HEAD
-import { ArrowUpRight, Mail } from "lucide-react";
-=======
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
 import { SiGithub as Github } from "@icons-pack/react-simple-icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-<<<<<<< HEAD
-=======
 
 import {
   AmbientAura,
@@ -16,7 +10,6 @@ import {
 } from "@/components/shared/MotionPrimitives";
 import { SpotlightCard } from "@/components/shared/SpotlightCard";
 import { profile } from "@/data/profile";
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -25,25 +18,15 @@ export default function Contact() {
   const contacts = [
     {
       key: "email",
-<<<<<<< HEAD
-      value: "MahdiMousavi40@gmail.com",
-      href: "mailto:MahdiMousavi40@gmail.com",
-=======
       value: profile.email,
       href: `mailto:${profile.email}`,
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
       icon: Mail,
       external: false,
     },
     {
       key: "github",
-<<<<<<< HEAD
-      value: "github.com/arayina",
-      href: "https://github.com/arayina",
-=======
       value: profile.githubHandle,
       href: profile.github,
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
       icon: Github,
       external: true,
     },
@@ -61,31 +44,6 @@ export default function Contact() {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-<<<<<<< HEAD
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[450px] w-[650px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[140px]"
-      />
-
-      <div className="relative mx-auto max-w-4xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center"
-        >
-          <p className="eyebrow">{t("contact.eyebrow")}</p>
-
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            {t("contact.title")}
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-            {t("contact.description")}
-          </p>
-        </motion.div>
-
-        <div className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
-=======
       <AmbientAura tone="emerald" />
 
       <div className="relative mx-auto max-w-4xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
@@ -107,46 +65,10 @@ export default function Contact() {
         </div>
 
         <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
           {contacts.map((contact, index) => {
             const Icon = contact.icon;
 
             return (
-<<<<<<< HEAD
-              <motion.a
-                key={contact.key}
-                href={contact.href}
-                target={contact.external ? "_blank" : undefined}
-                rel={contact.external ? "noreferrer" : undefined}
-                aria-label={`${t(`contact.${contact.key}`)}: ${contact.value}`}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08 }}
-                className="group flex flex-col rounded-3xl border border-border bg-card/80 p-6 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:outline-none"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="h-4 w-4 text-muted-foreground/60 transition-transform group-hover:-translate-y-0.5 group-hover:text-brand rtl:-scale-x-100"
-                  />
-                </div>
-
-                <p className="mt-5 text-sm font-semibold text-foreground">
-                  {t(`contact.${contact.key}`)}
-                </p>
-                <p className="mt-1 truncate text-sm text-muted-foreground" dir="ltr">
-                  {contact.value}
-                </p>
-
-                <span className="mt-5 inline-flex items-center text-sm font-medium text-brand">
-                  {t("contact.connect")}
-                </span>
-              </motion.a>
-=======
               <Reveal key={contact.key} delay={index * 0.08}>
                 <SpotlightCard className="group h-full p-6 hover:-translate-y-0.5">
                   <a
@@ -183,22 +105,10 @@ export default function Contact() {
                   </a>
                 </SpotlightCard>
               </Reveal>
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
             );
           })}
         </div>
 
-<<<<<<< HEAD
-        <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-border bg-muted/40 p-8 text-center">
-          <p className="text-sm text-muted-foreground">{t("contact.preferEmail")}</p>
-          <a
-            href="mailto:MahdiMousavi40@gmail.com"
-            className="mt-2 inline-block text-base font-medium text-foreground transition-colors hover:text-brand sm:text-lg"
-          >
-            MahdiMousavi40@gmail.com
-          </a>
-        </div>
-=======
         <Reveal delay={0.14} className="mx-auto mt-6 max-w-3xl">
           <SpotlightCard className="bg-muted/40 p-7 text-center sm:p-8">
             <p className="text-sm text-muted-foreground">
@@ -233,7 +143,6 @@ export default function Contact() {
             </div>
           </SpotlightCard>
         </Reveal>
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
       </div>
     </div>
   );

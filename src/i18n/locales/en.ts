@@ -1,14 +1,8 @@
 const en = {
   meta: {
-<<<<<<< HEAD
-    title: "Mahdi Mousavi | Senior Frontend / Full-Stack Developer",
-    description:
-      "Mahdi Mousavi — Senior Frontend / Full-Stack Developer building products from idea to production.",
-=======
     title: "Mahdi Mousavi | Senior Software Engineer",
     description:
       "Mahdi Mousavi — Senior Software Engineer building full-stack, AI-powered products from idea to production.",
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
   },
   nav: {
     about: "About",
@@ -37,14 +31,6 @@ const en = {
     linkedin: "LinkedIn",
     rights: "© {{year}} Mahdi Mousavi. All rights reserved.",
     location: "Qom, Iran — open to remote work",
-<<<<<<< HEAD
-  },
-  resume: {
-    eyebrow: "Resume",
-    title: "Senior Frontend / Full-Stack Developer",
-    summary:
-      "Web developer with 12 years of experience shipping real products — enterprise React frontends, Node.js and FastAPI backends, databases, deployment, and AI integrations. I like owning a feature end-to-end, from the first discussion to production.",
-=======
     navigation: "Explore",
     backToTop: "Back to top",
   },
@@ -53,7 +39,6 @@ const en = {
     title: "Senior Software Engineer",
     summary:
       "Software engineer with 12 years of experience — a frontend specialist now building full-stack, AI-powered applications with React, Next.js, Node.js, FastAPI, and modern AI integration.",
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     location: "Qom, Iran",
     viewPdf: "View PDF",
     download: "Download PDF",
@@ -164,11 +149,7 @@ const en = {
     eyebrow: "About me",
     heroTitle: "Building software beyond the interface.",
     heroDescription:
-<<<<<<< HEAD
-      "I'm a Senior Frontend and Full-Stack Developer. For over a decade I've built web applications — for enterprise platforms, product teams, and my own projects — and I usually stay with a product from its first requirements to the moment it goes live.",
-=======
       "I'm a Senior Software Engineer. I spent over a decade specializing in frontend, and today I build full-stack, AI-powered products — usually staying with a project from its first requirements to the moment it goes live.",
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     howIWork: {
       title: "How I work",
       paragraph1:
@@ -216,8 +197,6 @@ const en = {
     githubAria: "Open {{title}} GitHub repository",
     thumbnailAlt: "{{title}} preview",
     count: "{{count}} projects",
-<<<<<<< HEAD
-=======
     flagship: "Flagship Case Study",
     filters: {
       all: "All",
@@ -225,7 +204,6 @@ const en = {
       fullstack: "Full-Stack",
       ai: "AI & LLM",
     },
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     badges: {
       demo: "Demo",
       comingSoon: "Coming soon",

@@ -798,24 +798,6 @@ export const projects: Project[] = [
     slug: "reqsender",
     title: "Request Sender",
     category: "Full-Stack / Automation",
-<<<<<<< HEAD
-    tagline: "Request automation dashboard with proxy rotation and execution analytics",
-
-    description:
-      "A full-stack tool for running batched requests against target URLs — over plain HTTP or a real Playwright-driven browser — with proxy rotation, configurable execution settings, and live execution analytics.",
-
-    role:
-      "Designed and built the full product: the Next.js dashboard frontend and the backend API behind it.",
-
-    scope:
-      "Target URL management, per-URL execution settings, proxy management with health checks, batch executions with count and concurrency, and analytics for every run.",
-
-    problem:
-      "Sending repeated requests to a set of URLs reliably — through rotating proxies, with results you can actually analyze — is fiddly to do by hand and needs a dedicated tool.",
-
-    solution:
-      "A dashboard on top of a backend API: manage target URLs and proxies, pick HTTP or Playwright-powered browser mode, set the proxy strategy (fixed, round robin, random), batch size, and concurrency — then watch summaries, per-proxy breakdowns, daily charts, and full execution history.",
-=======
     tagline: "Request automation dashboard with proxy rotation, SSE streaming, and execution analytics",
 
     description:
@@ -855,18 +837,11 @@ export const projects: Project[] = [
         "Persistent per-URL settings, proxy rotation strategies, and timezone-aware daily analytics",
       ],
     },
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
 
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
-<<<<<<< HEAD
-      "Playwright",
-      "Tailwind CSS",
-      "shadcn/ui",
-      "REST API",
-=======
       "FastAPI",
       "Python",
       "PostgreSQL",
@@ -878,51 +853,10 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "shadcn/ui",
       "Docker",
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     ],
 
     features: [
       "Target URL Management",
-<<<<<<< HEAD
-      "Per-URL Execution Settings",
-      "HTTP / Browser / Random Modes",
-      "Playwright-based Browser Mode",
-      "Batch Execution with Concurrency",
-      "Proxy Management",
-      "Proxy Health Checks",
-      "Fixed / Round Robin / Random Strategies",
-      "Direct or Proxy Connection",
-      "Browser Automation Settings",
-      "Execution Summary & Success Rate",
-      "Per-Proxy Execution Breakdown",
-      "Daily Analytics (Timezone-aware)",
-      "Execution History",
-    ],
-
-    architecture: [
-      "Next.js + TypeScript Dashboard",
-      "Dedicated Backend API (private repository)",
-      "Playwright-driven Browser Execution",
-      "REST /api/v1 Boundary",
-      "Typed API Client Layer",
-      "Live Data with no-store Fetching",
-    ],
-
-    engineeringDecisions: [
-      "Kept execution logic and scheduling on the backend; the dashboard only manages configuration and reads results",
-      "Ran browser-mode requests through Playwright, with per-run settings for visible browser, scrolling, delays, and navigation timeouts",
-      "Modeled execution settings per target URL instead of a global configuration",
-      "Made proxy strategies (fixed, round robin, random) backend decisions rather than client logic",
-      "Designed a typed API client so every endpoint and payload is checked at compile time",
-      "Made proxy health checks first-class: status code and latency per proxy",
-      "Kept daily analytics timezone-aware so reports match real days",
-    ],
-
-    challenges: [
-      "Balancing batch size and concurrency without overwhelming targets or proxies",
-      "Making browser-mode settings (scroll, delays, timeouts) understandable in the UI",
-      "Presenting per-proxy and per-mode analytics in one coherent dashboard",
-=======
       "Persistent Per-URL Execution Settings",
       "HTTP / Browser / Random Execution Modes",
       "Playwright Browser Mode (Scroll, Delays, Timeouts, Headless/Visible)",
@@ -964,7 +898,6 @@ export const projects: Project[] = [
       "Recovering cleanly when a Playwright driver or browser context disconnects mid-batch without poisoning subsequent runs",
       "Streaming real-time per-request outcomes and aggregate throughput (req/s, average latency, success rate) over SSE with client-side cancellation",
       "Coordinating persistent per-URL settings, proxy rotation strategies, and per-proxy/daily analytics across frontend and backend",
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     ],
 
     screenshots: [],
@@ -977,13 +910,10 @@ export const projects: Project[] = [
         label: "Frontend",
         url: "https://github.com/arayina/reqsender-frontend",
       },
-<<<<<<< HEAD
-=======
       {
         label: "Backend",
         url: "https://github.com/arayina/reqsender-backend",
       },
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     ],
 
     status: "active",

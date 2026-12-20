@@ -195,76 +195,11 @@ function ReqSenderArchitecture({ t }: { t: Translate }) {
 }
 
 function ArchitectureSection({
-<<<<<<< HEAD
-    eyebrow,
-    title,
-    description,
-    nodes,
-    features,
-}: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    nodes: {
-        icon: typeof Globe;
-        title: string;
-        items: string[];
-    }[];
-    features: {
-        icon: typeof Globe;
-        title: string;
-        description: string;
-    }[];
-}) {
-    return (
-        <section>
-            <div className="mb-6">
-                <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand">
-                    {eyebrow}
-                </p>
-
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-                    {title}
-                </h2>
-
-                <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
-                    {description}
-                </p>
-            </div>
-
-            <Card className="mx-auto max-w-5xl rounded-3xl border-border bg-card">
-                <CardContent className="p-6 sm:p-8">
-                    <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-center">
-                        {nodes.map((node, index) => (
-                            <div key={node.title} className="contents">
-                                {index > 0 && <FlowArrow />}
-                                <ArchitectureNode {...node} />
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                        {features.map((feature) => (
-                            <ArchitectureFeature key={feature.title} {...feature} />
-                        ))}
-                    </div>
-                </CardContent>
-            </Card>
-        </section>
-    );
-}
-
-function ArchitectureNode({
-    icon: Icon,
-    title,
-    items,
-=======
   eyebrow,
   title,
   description,
   nodes,
   features,
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
 }: {
   eyebrow: string;
   title: string;
@@ -273,64 +208,13 @@ function ArchitectureNode({
     icon: typeof Globe;
     title: string;
     items: string[];
-<<<<<<< HEAD
-}) {
-    return (
-        <div className="rounded-2xl border border-border bg-muted/50 p-5">
-            <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-brand">
-                    <Icon className="h-5 w-5" />
-                </div>
-
-                <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-            </div>
-
-            <div className="mt-5 space-y-2">
-                {items.map((item) => (
-                    <div
-                        key={item}
-                        className="rounded-xl border border-border/70 bg-background px-3 py-2 text-xs text-muted-foreground"
-                    >
-                        {item}
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
-}
-
-function FlowArrow() {
-    return (
-        <div className="hidden justify-center text-muted-foreground/50 lg:flex">
-            <span className="text-2xl">→</span>
-        </div>
-    );
-}
-
-function ArchitectureFeature({
-    icon: Icon,
-    title,
-    description,
-}: {
-=======
   }[];
   features: {
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     icon: typeof Globe;
     title: string;
     description: string;
   }[];
 }) {
-<<<<<<< HEAD
-    return (
-        <div className="rounded-2xl border border-border/70 bg-muted/50 p-4">
-            <div className="flex items-center gap-2">
-                <Icon className="h-4 w-4 text-emerald-600 dark:text-emerald-600 dark:text-emerald-400" />
-                <h4 className="text-sm font-medium text-foreground">{title}</h4>
-            </div>
-
-            <p className="mt-2 text-xs leading-5 text-muted-foreground/70">{description}</p>
-=======
   return (
     <section>
       <div className="mb-6">
@@ -356,7 +240,6 @@ function ArchitectureFeature({
               <ArchitectureNode {...node} />
             </div>
           ))}
->>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
