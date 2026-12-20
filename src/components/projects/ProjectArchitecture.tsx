@@ -1,21 +1,25 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
 
 import type { Project } from "@/data/projects";
+import { ProjectItemGrid } from "./ProjectPrimitives";
 
 interface ProjectArchitectureProps {
-    project: Project;
+  project: Project;
 }
 
 export default function ProjectArchitecture({
-    project,
+  project,
 }: ProjectArchitectureProps) {
-    return (
-        <ProjectArchitectureList
-            items={project.architecture}
-        />
-    );
+  const { t } = useTranslation();
+  return (
+    <ProjectItemGrid
+      title={t("projectDetails.tabs.architecture")}
+      items={project.architecture}
+      emptyText={t("projectDetails.detailsSoon")}
+    />
+  );
 }
+<<<<<<< HEAD
 
 function ProjectArchitectureList({
     items,
@@ -50,3 +54,5 @@ function ProjectArchitectureList({
         </Card>
     );
 }
+=======
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f

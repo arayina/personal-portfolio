@@ -10,6 +10,10 @@
 @theme inline {
   --font-sans: var(--app-font-sans);
   --font-heading: var(--app-font-sans);
+<<<<<<< HEAD
+=======
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -61,6 +65,7 @@
 
   color-scheme: light;
 
+<<<<<<< HEAD
   --background: #f7f7f5;
   --foreground: #0b0b0e;
 
@@ -87,6 +92,34 @@
   --border: #e2e2de;
   --input: #e2e2de;
   --ring: #9b9ba4;
+=======
+  --background: #f6f6f4;
+  --foreground: #0b0b0f;
+
+  --card: #ffffff;
+  --card-foreground: #0b0b0f;
+
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0f;
+
+  --primary: #111116;
+  --primary-foreground: #fafafa;
+
+  --secondary: #ecece8;
+  --secondary-foreground: #1b1b21;
+
+  --muted: #ededeb;
+  --muted-foreground: #555561;
+
+  --accent: #e9e9e6;
+  --accent-foreground: #111116;
+
+  --destructive: #dc2626;
+
+  --border: #e1e1dc;
+  --input: #e1e1dc;
+  --ring: #8f8f9b;
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
 
   --brand: #1d4ed8;
   --brand-foreground: #ffffff;
@@ -103,6 +136,7 @@
 .dark {
   color-scheme: dark;
 
+<<<<<<< HEAD
   --background: #08080a;
   --foreground: #f4f4f5;
 
@@ -122,10 +156,32 @@
   --muted-foreground: #a2a2ad;
 
   --accent: #1f1f25;
+=======
+  --background: #07070a;
+  --foreground: #f4f4f6;
+
+  --card: #0f1014;
+  --card-foreground: #f4f4f6;
+
+  --popover: #0f1014;
+  --popover-foreground: #f4f4f6;
+
+  --primary: #fafafa;
+  --primary-foreground: #111115;
+
+  --secondary: #191a21;
+  --secondary-foreground: #f4f4f6;
+
+  --muted: #15161c;
+  --muted-foreground: #a0a2b1;
+
+  --accent: #1d1e26;
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
   --accent-foreground: #fafafa;
 
   --destructive: #f87171;
 
+<<<<<<< HEAD
   --border: #24242b;
   --input: #24242b;
   --ring: #4a4a55;
@@ -134,6 +190,16 @@
   --brand-foreground: #0b1a33;
 
   --chart-1: #7cabff;
+=======
+  --border: #22242e;
+  --input: #22242e;
+  --ring: #4e5163;
+
+  --brand: #7cb3ff;
+  --brand-foreground: #09172e;
+
+  --chart-1: #7cb3ff;
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
   --chart-2: #c4b5fd;
   --chart-3: #5eead4;
   --chart-4: #fcd34d;
@@ -164,6 +230,7 @@
     background-color: var(--background);
     background-image:
       radial-gradient(
+<<<<<<< HEAD
         55rem 35rem at 12% -12%,
         color-mix(in srgb, var(--brand) 12%, transparent),
         transparent 65%
@@ -172,6 +239,16 @@
         45rem 30rem at 88% -4%,
         color-mix(in srgb, #8b5cf6 10%, transparent),
         transparent 62%
+=======
+        60rem 36rem at 12% -10%,
+        color-mix(in srgb, var(--brand) 14%, transparent),
+        transparent 66%
+      ),
+      radial-gradient(
+        48rem 32rem at 88% -4%,
+        color-mix(in srgb, #8b5cf6 11%, transparent),
+        transparent 64%
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
       );
     background-attachment: fixed;
     color: var(--foreground);
@@ -180,12 +257,20 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+<<<<<<< HEAD
     line-height: 1.6;
+=======
+    line-height: 1.65;
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
   }
 
   :root[lang="fa"] body {
     letter-spacing: 0;
+<<<<<<< HEAD
     line-height: 1.8;
+=======
+    line-height: 1.85;
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
   }
 
   h1,
@@ -195,8 +280,13 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+<<<<<<< HEAD
     letter-spacing: -0.02em;
     line-height: 1.15;
+=======
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     text-wrap: balance;
   }
 
@@ -230,7 +320,11 @@
   }
 
   ::selection {
+<<<<<<< HEAD
     background: color-mix(in srgb, var(--brand) 26%, transparent);
+=======
+    background: color-mix(in srgb, var(--brand) 28%, transparent);
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     color: var(--foreground);
   }
 
@@ -261,6 +355,7 @@
 }
 
 /* ============================================================
+<<<<<<< HEAD
    Reusable presentation helpers
    ============================================================ */
 
@@ -309,6 +404,114 @@
     scroll-behavior: auto;
   }
 
+=======
+   Reusable surface, spotlight, and presentation helpers
+   ============================================================ */
+
+.surface-panel {
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 5%, transparent),
+    0 18px 40px -30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(16px);
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 4%, transparent);
+  transition:
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--brand) 12%, transparent),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent),
+    0 20px 44px -26px color-mix(in srgb, var(--brand) 22%, rgba(0, 0, 0, 0.55));
+}
+
+.brand-text {
+  color: var(--brand);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+:root[lang="fa"] .eyebrow {
+  font-family: var(--app-font-sans);
+  letter-spacing: 0.04em;
+}
+
+.bento-grid-backdrop {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 85% 62% at 50% 0%, black, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 62% at 50% 0%, black, transparent 78%);
+}
+
+/* Fade-in used by lazily loaded images. */
+.img-fade {
+  transition:
+    opacity 500ms ease,
+    filter 700ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-fade[data-loaded="false"] {
+  opacity: 0;
+  filter: blur(12px);
+}
+
+.img-fade[data-loaded="true"] {
+  opacity: 1;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .spotlight-card::before {
+    display: none;
+  }
+
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
   *,
   *::before,
   *::after {

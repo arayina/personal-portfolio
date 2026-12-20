@@ -1,8 +1,14 @@
 const en = {
   meta: {
+<<<<<<< HEAD
     title: "Mahdi Mousavi | Senior Frontend / Full-Stack Developer",
     description:
       "Mahdi Mousavi — Senior Frontend / Full-Stack Developer building products from idea to production.",
+=======
+    title: "Mahdi Mousavi | Senior Software Engineer",
+    description:
+      "Mahdi Mousavi — Senior Software Engineer building full-stack, AI-powered products from idea to production.",
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
   },
   nav: {
     about: "About",
@@ -25,18 +31,29 @@ const en = {
     label: "Language",
   },
   footer: {
-    role: "Senior Frontend & Full-Stack Developer",
+    role: "Senior Software Engineer · Full-Stack & AI",
     email: "Email",
     github: "GitHub",
     linkedin: "LinkedIn",
     rights: "© {{year}} Mahdi Mousavi. All rights reserved.",
     location: "Qom, Iran — open to remote work",
+<<<<<<< HEAD
   },
   resume: {
     eyebrow: "Resume",
     title: "Senior Frontend / Full-Stack Developer",
     summary:
       "Web developer with 12 years of experience shipping real products — enterprise React frontends, Node.js and FastAPI backends, databases, deployment, and AI integrations. I like owning a feature end-to-end, from the first discussion to production.",
+=======
+    navigation: "Explore",
+    backToTop: "Back to top",
+  },
+  resume: {
+    eyebrow: "Resume",
+    title: "Senior Software Engineer",
+    summary:
+      "Software engineer with 12 years of experience — a frontend specialist now building full-stack, AI-powered applications with React, Next.js, Node.js, FastAPI, and modern AI integration.",
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     location: "Qom, Iran",
     viewPdf: "View PDF",
     download: "Download PDF",
@@ -70,7 +87,7 @@ const en = {
   },
   home: {
     status: "Building & learning continuously",
-    eyebrow: "Senior Frontend / Full-Stack Developer",
+    eyebrow: "Senior Software Engineer",
     heroTitle: "I build products",
     heroTitleAccent: "from idea to production.",
     heroDescription:
@@ -124,12 +141,34 @@ const en = {
     aiDescription:
       "Right now I'm deep in AI engineering: LLM applications, RAG, embeddings, vector search — and figuring out where AI genuinely helps a real product, beyond the hype.",
     exploreAiWork: "Explore AI work",
+    metrics: {
+      experienceValue: "12+ yrs",
+      experienceLabel: "Engineering Experience",
+      architectureValue: "End-to-End",
+      architectureLabel: "UI, API, Data & DevOps",
+      focusValue: "AI + Web",
+      focusLabel: "Production Systems",
+    },
+    skillsEyebrow: "Technical Matrix",
+    skillsTitle: "Tools & technologies across the stack",
+    ctaBand: {
+      eyebrow: "Let's collaborate",
+      title: "Have a product or engineering challenge in mind?",
+      description:
+        "I'm open to senior frontend, full-stack, and product engineering collaborations.",
+      primary: "Get in touch",
+      secondary: "View resume",
+    },
   },
   about: {
     eyebrow: "About me",
     heroTitle: "Building software beyond the interface.",
     heroDescription:
+<<<<<<< HEAD
       "I'm a Senior Frontend and Full-Stack Developer. For over a decade I've built web applications — for enterprise platforms, product teams, and my own projects — and I usually stay with a product from its first requirements to the moment it goes live.",
+=======
+      "I'm a Senior Software Engineer. I spent over a decade specializing in frontend, and today I build full-stack, AI-powered products — usually staying with a project from its first requirements to the moment it goes live.",
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     howIWork: {
       title: "How I work",
       paragraph1:
@@ -177,6 +216,16 @@ const en = {
     githubAria: "Open {{title}} GitHub repository",
     thumbnailAlt: "{{title}} preview",
     count: "{{count}} projects",
+<<<<<<< HEAD
+=======
+    flagship: "Flagship Case Study",
+    filters: {
+      all: "All",
+      enterprise: "Enterprise",
+      fullstack: "Full-Stack",
+      ai: "AI & LLM",
+    },
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
     badges: {
       demo: "Demo",
       comingSoon: "Coming soon",
@@ -260,6 +309,28 @@ const en = {
             "Liveness, readiness, metrics, deployment verification, and backup/restore tooling support safer operations.",
         },
       },
+      reqsender: {
+        description:
+          "A separated full-stack automation platform pairing a Next.js control plane with an async FastAPI execution engine, bounded Playwright browser contexts, and PostgreSQL persistence.",
+        frontend: "Next.js Frontend",
+        backend: "FastAPI Execution API",
+        database: "PostgreSQL",
+        sseStreaming: {
+          title: "Live SSE Streaming",
+          description:
+            "Bounded asyncio sliding-window execution streams per-request outcomes and throughput over Server-Sent Events.",
+        },
+        browserPool: {
+          title: "Bounded Browser Pool",
+          description:
+            "Persistent Playwright BrowserContexts keyed by target and proxy with target leases, LRU eviction, and recovery.",
+        },
+        proxyRotation: {
+          title: "Proxy Rotation & Health",
+          description:
+            "Fixed, round-robin, and random proxy selection with HTTP/HTTPS/SOCKS auth and latency health checks.",
+        },
+      },
     },
     links: { frontend: "Frontend", backend: "Backend", liveDemo: "Live Demo" },
     gallery: {
@@ -279,12 +350,31 @@ const en = {
       eyebrow: "Engineering Impact",
       title: "Engineering decisions that shaped the platform",
       description: "The project required more than feature development. The frontend architecture had to remain reusable, maintainable, and capable of evolving with the product.",
+      items: {
+        architecture: {
+          title: "Architecture",
+          description: "A modular and reusable frontend structure designed to support a growing multi-module product.",
+        },
+        scalability: {
+          title: "Scalability",
+          description: "Server-side search, filtering, sorting, and pagination for handling complex data-heavy tables.",
+        },
+        maintainability: {
+          title: "Maintainability",
+          description: "Reusable UI components, repository-based API communication, and configurable form infrastructure.",
+        },
+        evolution: {
+          title: "Product Evolution",
+          description: "Migration from Vue.js to React while continuing to evolve the platform's frontend architecture.",
+        },
+      },
     },
   },
   contact: {
     eyebrow: "Get in touch",
     title: "Let's connect.",
     description: "Interested in a project, collaboration, or simply want to talk about technology and software engineering?",
+    availability: "Open to remote & senior roles",
     email: "Email",
     github: "GitHub",
     linkedin: "LinkedIn",
@@ -293,6 +383,8 @@ const en = {
     addTelegram: "Add your Telegram profile",
     connect: "Connect",
     preferEmail: "Prefer email?",
+    copyEmail: "Copy email",
+    copied: "Copied to clipboard",
   },
   experience: {
     periods: {

@@ -1,49 +1,17 @@
-import {
-    Blocks,
-    Database,
-    Layers3,
-    RefreshCw,
-} from "lucide-react";
-
-import { Card, CardContent } from "@/components/ui/card";
+import { Blocks, Database, Layers3, RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
-// import type { Project } from "@/data/projects";
 
-// interface ProjectImpactProps {
-//     project: Project;
-// }
+import { SpotlightCard } from "@/components/shared/SpotlightCard";
 
-const impactItems = [
-    {
-        icon: Layers3,
-        title: "Architecture",
-        description:
-            "A modular and reusable frontend structure designed to support a growing multi-module product.",
-    },
-    {
-        icon: Database,
-        title: "Scalability",
-        description:
-            "Server-side search, filtering, sorting, and pagination for handling complex data-heavy tables.",
-    },
-    {
-        icon: Blocks,
-        title: "Maintainability",
-        description:
-            "Reusable UI components, repository-based API communication, and configurable form infrastructure.",
-    },
-    {
-        icon: RefreshCw,
-        title: "Product Evolution",
-        description:
-            "Migration from Vue.js to React while continuing to evolve the platform's frontend architecture.",
-    },
-];
+const impactKeys = [
+  { key: "architecture", icon: Layers3 },
+  { key: "scalability", icon: Database },
+  { key: "maintainability", icon: Blocks },
+  { key: "evolution", icon: RefreshCw },
+] as const;
 
-// export default function ProjectImpact({
-//     project,
-// }: ProjectImpactProps) {
 export default function ProjectImpact() {
+<<<<<<< HEAD
     const { t } = useTranslation();
     return (
         <section>
@@ -60,8 +28,46 @@ export default function ProjectImpact() {
                     The project required more than feature development. The frontend
                     architecture had to remain reusable, maintainable, and capable of
                     evolving with the product.
+=======
+  const { t } = useTranslation();
+
+  return (
+    <section>
+      <div className="mb-6">
+        <p className="eyebrow">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+          {t("projectDetails.impact.eyebrow")}
+        </p>
+
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+          {t("projectDetails.impact.title")}
+        </h2>
+
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
+          {t("projectDetails.impact.description")}
+        </p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {impactKeys.map(({ key, icon: Icon }) => (
+          <SpotlightCard key={key} className="rounded-2xl p-6">
+            <div className="flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-brand">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-foreground">
+                  {t(`projectDetails.impact.items.${key}.title`)}
+                </h3>
+
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {t(`projectDetails.impact.items.${key}.description`)}
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
                 </p>
+              </div>
             </div>
+<<<<<<< HEAD
 
             <div className="grid gap-4 md:grid-cols-2">
                 {impactItems.map((item) => {
@@ -96,3 +102,11 @@ export default function ProjectImpact() {
         </section>
     );
 }
+=======
+          </SpotlightCard>
+        ))}
+      </div>
+    </section>
+  );
+}
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f

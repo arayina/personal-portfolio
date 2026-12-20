@@ -1,15 +1,16 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
 
 import type { Project } from "@/data/projects";
+import { ProjectItemGrid } from "./ProjectPrimitives";
 
 interface ProjectEngineeringProps {
-    project: Project;
+  project: Project;
 }
 
 export default function ProjectEngineering({
-    project,
+  project,
 }: ProjectEngineeringProps) {
+<<<<<<< HEAD
     const { t } = useTranslation();
     return (
         <Card className="rounded-3xl border-border bg-card">
@@ -40,3 +41,14 @@ export default function ProjectEngineering({
         </Card>
     );
 }
+=======
+  const { t } = useTranslation();
+  return (
+    <ProjectItemGrid
+      title={t("projectDetails.engineering")}
+      items={project.engineeringDecisions}
+      emptyText={t("projectDetails.detailsSoon")}
+    />
+  );
+}
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f

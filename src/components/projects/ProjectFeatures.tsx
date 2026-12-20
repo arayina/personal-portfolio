@@ -1,10 +1,14 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
-import type { Project } from "@/data/projects";
 
-interface ProjectFeaturesProps { project: Project; }
+import type { Project } from "@/data/projects";
+import { ProjectItemGrid } from "./ProjectPrimitives";
+
+interface ProjectFeaturesProps {
+  project: Project;
+}
 
 export default function ProjectFeatures({ project }: ProjectFeaturesProps) {
+<<<<<<< HEAD
     const { t } = useTranslation();
     return <ProjectList title={t("projectDetails.features")} items={project.features} emptyText={t("projectDetails.detailsSoon")} />;
 }
@@ -26,4 +30,14 @@ function ProjectList({ title, items, emptyText }: { title: string; items: string
             </CardContent>
         </Card>
     );
+=======
+  const { t } = useTranslation();
+  return (
+    <ProjectItemGrid
+      title={t("projectDetails.features")}
+      items={project.features}
+      emptyText={t("projectDetails.detailsSoon")}
+    />
+  );
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
 }

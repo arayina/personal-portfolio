@@ -1,21 +1,18 @@
 import { UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { Card, CardContent } from "@/components/ui/card";
 import type { Project } from "@/data/projects";
+import { ProjectNarrativeCard } from "./ProjectPrimitives";
 
 interface ProjectRoleProps {
-    project: Project;
+  project: Project;
 }
 
-export default function ProjectRole({
-    project,
-}: ProjectRoleProps) {
-    const { t } = useTranslation();
-    if (!project.role) {
-        return null;
-    }
+export default function ProjectRole({ project }: ProjectRoleProps) {
+  const { t } = useTranslation();
+  if (!project.role) return null;
 
+<<<<<<< HEAD
     return (
         <Card className="rounded-3xl border-border bg-card">
             <CardContent className="p-6 sm:p-7">
@@ -36,3 +33,13 @@ export default function ProjectRole({
         </Card>
     );
 }
+=======
+  return (
+    <ProjectNarrativeCard
+      icon={UserRound}
+      title={t("projectDetails.role")}
+      body={project.role}
+    />
+  );
+}
+>>>>>>> 4a8bac7eb603f0d02a445bc38c90866eb936b33f
